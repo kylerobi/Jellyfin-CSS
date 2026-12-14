@@ -1605,3 +1605,10 @@ img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *
         0 2px 4px rgba(0, 0, 0, .4) !important;
 }
 /* @end-always-on */
+/* KefinTweaks desktop menu button (hamburgerMenu): KefinTweaks makes it position: fixed, so it takes no room and sits on the server name. Put it back in the row. */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root > button[data-kefin-desktop-hamburger] {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    margin-right: .3rem !important;
+}
