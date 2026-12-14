@@ -811,8 +811,8 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
         height: 2.05rem !important;
         margin: 0 !important;
     }
-    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiBox-root, .MuiStack-root, .customTabsIconGroup) {
-        gap: 0;
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed :is(.MuiToolbar-root, .MuiToolbar-root :is(.MuiBox-root, .MuiStack-root, .customTabsIconGroup)) {
+        gap: 0 !important;
     }
     /* Too many icons for the width: the row scrolls sideways instead of wrapping */
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root > .MuiBox-root:not(:has(.MuiAvatar-root)) {
@@ -848,7 +848,7 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
     opacity: 1;
     background: none !important;
     box-shadow: none !important;
-    margin-left: .3rem !important;
+    margin-left: 0 !important;
 }
 /* Media Bar plugin: the banner starts below the top bar instead of behind it */
 body:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):has(#slides-container) {
