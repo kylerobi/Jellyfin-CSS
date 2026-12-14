@@ -13,7 +13,7 @@ How `mycss_v12.css` works with other plugins:
 - [KefinTweaks](docs/kefintweaks.md): skins, Jellyfin themes, the Watchlist button
 - [Jellyfin Enhanced](docs/jellyfin-enhanced.md): Report Issue and other icon-only buttons
 - [Password Reset](docs/password-reset.md): matching the button shading on its own pages
-- [Account Requests and Wizarr Invites](docs/account-requests-and-wizarr.md): the sign-in links and their pages
+- [Account Requests and Wizarr Invites](docs/account-requests-and-wizarr.md): the sign-in links, and matching the Account Requests pages
 - [Custom Tabs, Custom Menu Links, LogoSwap and more](docs/menus-tabs-and-others.md)
 - `MisterDorli_v10.11.css`: someone else's CSS for 10.11.
 
