@@ -808,8 +808,8 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
         padding: 0 .3rem !important;
     }
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiIconButton-root, .headerButton, .paper-icon-button-light) {
-        width: 2.25rem !important;
-        height: 2.25rem !important;
+        width: 2.55rem !important;
+        height: 2.55rem !important;
         margin: 0 !important;
     }
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed :is(.MuiToolbar-root, .MuiToolbar-root :is(.MuiBox-root, .MuiStack-root, .customTabsIconGroup)) {
@@ -835,9 +835,9 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
         flex: 0 0 auto;
     }
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiIconButton-root, .headerButton, .paper-icon-button-light) :is(.material-icons, .MuiSvgIcon-root, svg:not(.MuiAvatar-root svg)) {
-        font-size: 1.5rem !important;
-        width: 1.5rem;
-        height: 1.5rem;
+        font-size: 1.7rem !important;
+        width: 1.7rem;
+        height: 1.7rem;
     }
 }
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiIconButton-root .MuiAvatar-root {
