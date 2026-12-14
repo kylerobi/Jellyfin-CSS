@@ -2,10 +2,10 @@
 Just some CSS mods I use and others I found on reddit
 
 ## Files
-- `mycss_v12.css`: my current theme for Jellyfin 12. Paste it into Dashboard → Branding → Custom CSS.
-  - Green (#096b48) pill buttons with shading and a press effect, frosted side menu, rounded cards.
-  - Works with KefinTweaks: with the "Jellyfin Default" skin you get this theme; with any other KefinTweaks skin the skin does the layout and colours, and only the button shading is added.
-  - Picking a different Jellyfin theme (Settings → Display → Theme) swaps the green for that theme's colours. Dark keeps the green.
+- `mycss_v12.css`: theme for Jellyfin 12. Paste it into Dashboard → Branding → Custom CSS.
+  - Green (`#096b48`) pill buttons with shading and a press effect, a frosted side menu and rounded cards.
+  - KefinTweaks aware: the full theme applies with the "Jellyfin Default" skin. With any other KefinTweaks skin, the skin controls layout and colours and only the button shading is added.
+  - Follows Jellyfin's theme setting (Settings → Display → Theme): Dark uses the green, other themes use their own colours.
 - `mycss_v10.11.css`: older version for Jellyfin 10.11.
 
 ## Plugin docs
