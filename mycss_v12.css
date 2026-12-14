@@ -1,0 +1,1332 @@
+/* ======================================================================
+   KefinTweaks skins
+   This file works with or without a KefinTweaks skin.
+   - Blocks between "@always-on" and "@end-always-on" apply all the time
+     (variables, hidden Play All, focus outline, and the button shading
+     used with a skin, which keeps the skin's own button colours).
+   - Everything else is Kyle's own theme (layout, header, login box,
+     detail page, cards...). Its selectors carry
+     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)
+     so it only applies when no KefinTweaks skin is chosen ("Jellyfin Default").
+     When a skin is chosen, the skin does the layout and colours and this
+     file only adds the always-on parts.
+   - A new rule added without that prefix applies with every skin too.
+   ====================================================================== */
+
+/* @always-on */
+/* Icon packs. An @import only works here, above every other rule.
+   Both are off (Kyle took them out on 2026-12-11), so Jellyfin's default Material icons show.
+   Turn on ONE of them, not both: together they show the wrong icons. */
+/*@import url("https://cdn.jsdelivr.net/gh/prayag17/Jellyfin-Icons/Font%20Awesome/solid.css");*/
+/*@import url("https://cdn.jsdelivr.net/gh/prayag17/Jellyfin-Icons/round.css");*/
+
+:root {
+    /* Colours */
+    --theme-background-colour: #101010;
+    --theme-sidebar-background-colour: #222222;
+    --theme-menu-background-colour: #096b48;
+    --theme-menu-shadow-colour: #fff3;
+    --theme-base-colour: #096b48;
+    --theme-text-colour: #dbdbdb;
+    --theme-restart-colour: #da87287e;
+    --theme-shutdown-colour: #c21c1c9d;
+    --theme-progress-bar-colour: #cfcfcf;
+    --theme-progress-bar-background-colour: #096b48;
+    --theme-progress-bar-transcoding-colour: #eb7e25;
+    --theme-chapter-marker-colour: #dbdbdb;
+    --theme-chapter-marker-watched-colour: #4a4a4a;
+
+    /*Media Page*/
+    --rounded-cards: 2.0rem;
+    --watched-indication: #5dd000;
+
+
+    /* General Appearance */
+    --theme-roundness: 2.0rem;
+    --input-roundness: 8px; /* text boxes, text areas and dropdowns */
+    --theme-blur: 16px;
+
+    /* Skip button timing */
+    --skip-hide-duration: 8s;
+}
+
+/*Remove Play All Button*/
+button[title="Play All"] {
+    display: none !important;
+}
+
+/* Remove the Default Focus Outline */
+*:focus-visible {
+    outline: none;
+}
+
+/* Jellyfin theme picked (Settings > Display > Theme, anything but "Dark"):
+   use that theme's colours instead of the green, but keep this layout.
+   With "Dark" the green stays. With a KefinTweaks skin the skin decides. */
+html:not([data-theme="dark"]):not(:has([data-kefin-skin])) {
+    --theme-menu-background-colour: var(--jf-palette-primary-main);
+    --theme-base-colour: var(--jf-palette-primary-main);
+    --theme-progress-bar-background-colour: var(--jf-palette-primary-main);
+    --theme-background-colour: var(--jf-palette-background-default);
+    --theme-sidebar-background-colour: var(--jf-palette-background-paper);
+    --theme-text-colour: var(--jf-palette-text-primary);
+    --button-lip-colour: rgba(0, 0, 0, .35);
+}
+/* @end-always-on */
+
+/* Change Background Colours */
+/*.backgroundContainer,*/
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mainDrawer,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).drawer-open,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).nowPlayingPlaylist,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).nowPlayingContextMenu,
+html:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *) {
+    background-color: var(--theme-background-colour);
+}
+
+/* Re-design the Header */
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop [dir="ltr"] .pageTitle {
+    margin-left: 1.2em;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)[dir="ltr"] .sidebarHeader {
+    padding-left: 2em;
+    font-weight: bold;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)[dir="ltr"] .navMenuOption {
+    padding: .9em 1.2em !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).pageTitleWithLogo {
+    height: 100px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).skinHeader {
+    background-color: transparent;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .headerLeft,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .headerRight {
+    margin-top: 1rem;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .headerRight {
+    margin: 0 .29em;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .libraryPage:not(.noSecondaryNavPage) {
+    padding-top: 8.5em !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).paper-icon-button-light > div {
+    width: 25px;
+    height: 25px;
+    transform: unset;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).skinHeader.semiTransparent {
+    background-color: unset;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).headerTabs,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).headerRight,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).dialog,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).raised,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).fab,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).osdHeader .headerLeft .paper-icon-button-light,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailButton,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sliderBubble,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiDataGrid-root,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiMenu-list,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).toast.toastVisible,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).guide-date-tab-button.emby-tab-button-active,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).guide-date-tab-button:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiTabs-centered .MuiTab-root,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#skipIntro .emby-button,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).chapterThumbContainer,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).chapterThumbTextContainer {
+    color: var(--theme-text-colour);
+    border-radius: var(--theme-roundness);
+    box-shadow: inset 0 1px var(--theme-menu-shadow-colour);
+    background-color: var(--theme-menu-background-colour);
+    backdrop-filter: blur(var(--theme-blur)) !important;
+    -webkit-backdrop-filter: blur(var(--theme-blur)) !important;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).paper-icon-button-light:not(
+    .headerRight,
+    .headerRight .paper-icon-button-light
+){
+    color: var(--theme-text-colour);
+    border-radius: var(--theme-roundness);
+    /*box-shadow: inset 0 1px;*/
+    background-color: rgba(17, 17, 17, 0.07);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sliderBubble{
+    border-radius: var(--theme-roundness);
+    color: var(--theme-text-colour);
+}
+/*seperate out*/
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiButton-root {
+    color: var(--theme-text-colour); /*color: var(--theme-menu-background-colour);*/
+    /*border-radius: var(--theme-roundness);*/
+    /*box-shadow: inset 0 1px var(--theme-menu-shadow-colour);*/
+    /*background-color: var(--theme-menu-background-colour);*/
+    /*backdrop-filter: blur(var(--theme-blur)) !important;*/
+    -webkit-backdrop-filter: blur(var(--theme-blur)) !important;
+}
+
+/*Filter buttons in movies*/
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).css-1mbnr50,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).css-mbeig7{
+    background-color: var(--theme-menu-background-colour);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).dialogBackdrop {
+    background-color: #111;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).headerTabs .emby-tabs-slider {
+    display: flex;
+    align-items: center;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).headerTabs .emby-tab-button,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).headerRight .paper-icon-button-light,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailButton,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sessionCardButton,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).guideOptions,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiTabs-centered .MuiTab-root {
+    padding: .556em !important;
+    margin: 0 .29em !important;
+    border-radius: var(--theme-roundness);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .headerTabs,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .headerLeft,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .headerRight,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .emby-tabs-slider,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .raised {
+    height: 60px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .headerTabs,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .headerRight,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .emby-tabs-slider,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .raised {
+    height: 60px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .headerTabs {
+    margin-left: 0px;
+}
+
+@media (max-width: 1599px) {
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .sectionTabs {
+        width: auto;
+        align-self: center;
+        margin-top: -58px;
+    }
+
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .headerRight {
+        margin-right: .8em;
+    }
+
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .headerTabs {
+        margin: 20px auto;
+        width: auto;
+    }
+
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .pageTitleWithLogo {
+        height: 60px;
+    }
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-tv .sectionTabs {
+    width: unset;
+}
+
+@media (min-width: 100em) {
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-tv .headerTabs {
+        margin-top: unset;
+    }
+
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .headerTabs {
+        margin-top: -1.3em;
+    }
+}
+
+@media (max-width: 100em) {
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-tv .sectionTabs {
+        width: fit-content;
+        align-self: center;
+        font-size: 125%;
+    }
+}
+
+@media (max-width: 50em) {
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).homeLibraryButton {
+    width: 100% !important;
+    }
+}
+
+/* Main Drawer */
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).touch-menu-la.transition {
+    transition: none;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .mainDrawer {
+    padding-top: 1.2em;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .mainDrawer-scrollContainer {
+    margin-top: 100px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).navMenuOption,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).navMenuOption-selected,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).navMenuOption:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiListItem-root,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiDrawer-paperAnchorLeft .MuiButtonBase-root {
+    border-radius: var(--theme-roundness) !important;
+    width: 80%;
+    margin: auto !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).navMenuOption:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItem:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiButton-root:hover {
+    background-color: var(--theme-menu-shadow-colour);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).navMenuOption-selected,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).Mui-selected {
+    background: var(--theme-menu-shadow-colour) !important;
+}
+
+/* Side menu (hamburger) - 2026-12-14
+   A solid frosted panel instead of a see-through one, rounded on the right,
+   with the page dimmed behind it. The open page gets a green pill. */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiDrawer-modal > .MuiBackdrop-root {
+    background-color: rgba(0, 0, 0, .55) !important;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiDrawer-modal .MuiDrawer-paper {
+    background-color: rgba(16, 16, 16, .88) !important;
+    background-image: linear-gradient(180deg, color-mix(in srgb, var(--theme-base-colour) 18%, transparent), transparent 220px) !important;
+    backdrop-filter: blur(var(--theme-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--theme-blur)) saturate(140%);
+    border-right: 1px solid rgba(255, 255, 255, .08) !important;
+    border-radius: 0 var(--theme-roundness) var(--theme-roundness) 0;
+    box-shadow: 10px 0 40px rgba(0, 0, 0, .65) !important;
+    min-width: 270px;
+    padding-bottom: 1em;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiDrawer-modal .MuiListItemButton-root {
+    margin: 2px auto !important;
+    transition: background-color .15s ease;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiDrawer-modal .MuiListItemButton-root:hover {
+    background-color: rgba(255, 255, 255, .08) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiDrawer-modal .MuiListItemButton-root.Mui-selected {
+    background: var(--theme-menu-background-colour) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .25),
+        0 3px 0 var(--button-lip-colour),
+        0 5px 12px rgba(0, 0, 0, .45);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiDrawer-modal .MuiListSubheader-root {
+    background: transparent !important;
+    color: rgba(219, 219, 219, .55) !important;
+    font-size: .75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    line-height: 2.6em !important;
+    padding-left: 1.6em !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiDrawer-modal .MuiDivider-root {
+    border-color: rgba(255, 255, 255, .08) !important;
+    margin: .6em 1.2em !important;
+}
+
+/* Main Cards */
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).section0 .sectionTitle {
+    padding-top: 1em !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .section0 .emby-scrollbuttons,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .section1 .emby-scrollbuttons {
+    padding-top: unset;
+}
+
+/*.cardContent:not(.dashboardSection .cardContent),
+.cardPadder:not(.dashboardSection .cardPadder),*/
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).blurhash-canvas,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).dialog,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemSelectionPanel {
+    border-radius: var(--rounded-cards/*--theme-roundness*/) !important;
+    box-shadow: inset 0 1px var(--theme-menu-shadow-colour) !important;
+    transition: 0.2s;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).cardOverlayContainer {
+    border-radius: var(--rounded-cards/*--theme-roundness*/) !important;
+    box-shadow: inset 0 2px var(--theme-menu-shadow-colour) !important;
+    transition: unset;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .cardOverlayButton {
+    padding: unset;
+    margin: 5px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .cardOverlayButtonIcon {
+    background: unset !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .cardOverlayContainer > .cardOverlayButton-br .cardOverlayButton {
+    padding: unset;
+    margin: 5px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).defaultCardBackground1,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).defaultCardBackground2,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).defaultCardBackground3,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).defaultCardBackground4,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).defaultCardBackground5,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).cardOverlayContainer > .cardOverlayFab-primary {
+    background-color: var(--theme-menu-background-colour);
+    font-size: 110%;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).button-submit:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).paper-icon-button-light:hover:not(:disabled, .btnDelete),
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).raised:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-tab-button:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailButton:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-tab-button.show-focus:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).paper-icon-button-light.show-focus:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-button.show-focus:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).alphaPickerButton-tv:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#skipIntro .emby-button:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).multiSelectCheckboxOutline {
+    border-radius: var(--theme-roundness) !important;
+    transform: unset !important;
+    -webkit-transform: unset !important;
+    -moz-transform: unset !important;
+    -o-transform: unset !important;
+    -ms-transform: unset !important;
+    color: var(--theme-text-colour);
+    background-color: var(--theme-menu-shadow-colour) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-tv .itemDetailsGroup .emby-button.show-focus:focus {
+    padding: 5px 10px;
+}
+
+/* User Settings */
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).readOnlyContent h2,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sectionTitle,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).dashboardSection h3,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiListSubheader-root {
+    font-weight: bold;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItem-border,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemSelectionPanel {
+    border: unset;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItem {
+    padding-left: 1.2em !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItem:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiButtonBase-root,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiButtonBase-root:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-tab-button,
+progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *) {
+    border-radius: var(--theme-roundness);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).collapseContent,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).formDialogFooter:not(.formDialogFooter-clear),
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).formDialogHeader:not(.formDialogHeader-clear),
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).paperList,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).visualCardBox,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-select-withcolor,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-input,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-textarea {
+    background-color: var(--theme-menu-background-colour);
+    border-radius: var(--theme-roundness);
+    box-shadow: inset 0 1px var(--theme-menu-shadow-colour);
+    border: unset;
+    padding: 10px;
+}
+
+/* Text boxes, text areas and dropdowns: rounded rectangles instead of pills */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-select-withcolor,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-input,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-textarea {
+    border-radius: var(--input-roundness);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-select[disabled] {
+    box-shadow: unset;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).trackSelections .selectContainer .detailTrackSelect {
+    padding: 0 10px;
+}
+
+/* Content Details */
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .detailImageContainer .card {
+    width: 250px;
+    max-width: unset;
+    top: 1.5em;
+    left: 0;
+}
+
+/* Backwards Compatibility for versions before 10.11.0 */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .infoWrapper .detailImageContainer .card {
+    padding-top: 8.5em;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .detailPagePrimaryContent {
+    padding-top: 135px;
+    padding-left: 300px;
+    min-height: 325px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .mainDetailButtons {
+    margin-top: 350px;
+    margin-left: 292px;
+    position: absolute;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .mainDetailButtons {
+    display: flex;
+    flex-flow: wrap;
+    gap: 10px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mainDetailButtons .detailButton {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 50px;
+    position: relative;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnPlay .detailButton-content:before {
+    content: "Play";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnReplay .detailButton-content:before {
+    content: "Replay";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnDownload .detailButton-content:before {
+    content: "Download";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnPlayTrailer .detailButton-content:before {
+    content: "Trailer";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnInstantMix .detailButton-content:before {
+    content: "Instant Mix";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnShuffle .detailButton-content:before {
+    content: "Shuffle";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnCancelSeriesTimer .detailButton-content:before {
+    content: "Cancel Programme";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnCancelTimer .detailButton-content:before {
+    content: "Stop Recording";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnPlaystate .detailButton-content:before {
+    content: "Watched";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnUserRating .detailButton-content:before {
+    content: "Favourite";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnSplitVersions .detailButton-content:before {
+    content: "Split Versions";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnMoreCommands .detailButton-content:before {
+    content: "Options";
+}
+
+/* Plugin buttons (KefinTweaks Watchlist, Jellyfin Enhanced Report Issue).
+   Without a label they shrink to a thin pill with the icon hanging out. */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).watchlist-icon .detailButton-content:before {
+    content: "Watchlist";
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).jellyseerr-report-issue-icon .detailButton-content:before {
+    content: "Report Issue";
+}
+
+/* Any other icon-only button keeps the same height as the labelled ones */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mainDetailButtons .detailButton-content {
+    min-height: 1.3em;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailButton-content:before {
+    position: relative;
+    margin-left: 30px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailButton-icon:before {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mainDetailButtons .material-icons {
+    height: unset;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .detailPagePrimaryContainer,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .detailPageContent {
+    padding-left: 3.3% !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailRibbon {
+    background: unset;
+    padding-left: 0 !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .infoWrapper {
+    padding-top: 226px;
+    padding-left: 300px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemBackdrop::before {
+    content: '';
+    position: absolute;
+    top: 0;        /* cover the full element */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, transparent 5%, var(--theme-background-colour));
+    pointer-events: none; /* ensures it's non-interactive */
+    z-index: 1; /* sits on top of the image */
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .itemBackdrop {
+    margin-top: unset;
+    -webkit-animation: backdrop-fadein .8s ease-in normal both;
+    animation: backdrop-fadein .8s ease-in normal both;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-mobile .detailImageContainer .card {
+    filter: unset;
+    -webkit-filter: unset;
+    padding-left: 2em;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .detailLogo {
+    left: 3%;
+    right: unset;
+    z-index: 1;
+}
+
+/*.layout-desktop .backgroundContainer.withBackdrop,*/
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiPaper-root,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiTabs-indicator {
+    background-color: unset;
+    background-image: unset;
+    box-shadow: unset;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .backdropImage {
+    filter: blur(5px);
+    -webkit-filter: blur(5px);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).darkenContent {
+    backdrop-filter: blur(5px) brightness(0.75);
+    -webkit-backdrop-filter: blur(5px) brightness(0.75);
+    background: -webkit-linear-gradient(180deg, transparent, var(--theme-background-colour));
+    background: -moz-linear-gradient(180deg, transparent, var(--theme-background-colour));
+    background: -o-linear-gradient(180deg, transparent, var(--theme-background-colour));
+    background: -ms-linear-gradient(180deg, transparent, var(--theme-background-colour));
+    background: linear-gradient(180deg, transparent, var(--theme-background-colour));
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemsContainer-tv {
+    margin-left: 10px;
+}
+
+/* Admin Settings */
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#btnRestartServer {
+    box-shadow: inset 0 1px var(--theme-restart-colour) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#btnRestartServer:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).notifications,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiChip-filledInfo {
+    color: var(--theme-text-colour) !important;
+    background-color: var(--theme-restart-colour) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#btnShutdown,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnDelete {
+    box-shadow: inset 0 1px var(--theme-shutdown-colour) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#btnShutdown:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).btnDelete:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).notification_important,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiChip-filledError {
+    color: var(--theme-text-colour) !important;
+    background-color: var(--theme-shutdown-colour) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItemIcon:not(.listItemIcon-transparent) {
+    border-radius: var(--theme-roundness);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sessionCardButtons {
+    margin: .29em 0;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).dashboardSection .cardContent {
+    border-top-left-radius: var(--theme-roundness);
+    border-top-right-radius: var(--theme-roundness);
+}
+
+div:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)[data-role="controlgroup"] a[data-role="button"]:first-child {
+    border-bottom-left-radius: var(--theme-roundness);
+    border-top-left-radius: var(--theme-roundness);
+}
+
+div:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)[data-role="controlgroup"] a[data-role="button"]:last-child {
+    border-bottom-right-radius: var(--theme-roundness);
+    border-top-right-radius: var(--theme-roundness);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).dashboardColumn {
+    flex-shrink: inherit;
+}
+
+/* Base Colours */
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).selectLabelFocused,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).textareaLabelFocused,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).inputLabelFocused,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).metadataSidebarIcon,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).button-link,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).guide-date-tab-button.emby-tab-button-active,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).guide-date-tab-button:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#divRunningTasks span,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAlert-icon,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItemBodyText span {
+    color: var(--theme-text-colour) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-checkbox:checked + span + .checkboxOutline,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItemIcon:not(
+    .listItemIcon-transparent,
+    .notification_important,
+    .notifications
+),
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).guide-channelHeaderCell:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).programCell:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-button.show-focus:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)::selection,
+div:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)[data-role="controlgroup"] a.ui-btn-active,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAvatar-root,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).selectionCommandsPanel {
+    background-color: var(--theme-base-colour) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-checkbox + span + .checkboxOutline,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-checkbox:checked + span + .checkboxOutline,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-checkbox:focus:not(:checked) + span + .checkboxOutline,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-spinner__layer-1,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-spinner__layer-2,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-spinner__layer-3,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-spinner__layer-4 {
+    border-color: var(--theme-base-colour) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 0;
+    height: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider::-moz-range-thumb {
+    width: 0;
+    height: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider::-ms-thumb {
+    width: 0;
+    height: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider-background-flex,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider-background-lower,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider-background-upper {
+    border-radius: var(--theme-roundness);
+    box-shadow: inset 0 1px var(--theme-menu-shadow-colour);
+    height: 10px;
+}
+
+/* Chapter Markers */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sliderMarkerContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sliderMarker {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 10px;
+    background-color: var(--theme-chapter-marker-colour);
+    opacity: 0.6;
+    border-radius: 1px;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: opacity 0.2s ease, width 0.2s ease, background-color 0.2s ease;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sliderMarker.unwatched {
+    background-color: var(--theme-chapter-marker-colour);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sliderMarker.watched {
+    background-color: var(--theme-chapter-marker-watched-colour);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider-background-upper {
+    margin-left:  -3px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider-background-flex-container {
+    top: 5px;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).innerCardFooter .itemProgressBarForeground,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).playbackProgress > div,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider-background-lower,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).iconOsdProgressInner,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).taskProgressInner,
+progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *) {
+    background-color: var(--theme-progress-bar-colour) !important;
+}
+
+/* These need to remain separate for browser compatibility */
+progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)::-moz-progress-bar {
+    background-color: var(--theme-progress-bar-colour);
+}
+progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)::-webkit-progress-bar {
+    background-color: var(--theme-progress-bar-colour);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).transcodingProgress > div {
+    background-color: var(--theme-progress-bar-transcoding-colour) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).innerCardFooter .itemProgressBar,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).backgroundProgress > div,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).mdl-slider-background-flex,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).taskProgressOuter,
+progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *) {
+    background-color: var(--theme-progress-bar-background-colour) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .dashboardDocument .content-primary:not(.layout-desktop #dashboardPage .content-primary) {
+    padding-left: 2.5em;
+    padding-right: 2.5em;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)[dir="ltr"] .formDialogHeaderTitle:first-child {
+    margin-left: unset;
+}
+
+/* Login Form
+
+#loginPage {
+    background-color: var(--theme-menu-background-colour);
+    border-radius: var(--theme-roundness);
+    box-shadow: inset 0 1px var(--theme-menu-shadow-colour);
+    padding: unset !important;
+    max-width: 750px;
+    max-height: 500px;
+    margin: 150px auto 0;
+}
+
+.manualLoginForm .raised.button-submit.block.emby-button {
+    margin-bottom: -3px;
+}
+
+.chapterThumbTextContainer {
+    width: fit-content;
+    margin: auto;
+}
+
+.chapterThumbText {
+    width: fit-content;
+}
+*/
+
+
+/****************************************************/
+/*Custom login page of awesome*/
+/*Hide the top bar when the login page is visible
+body:has(#loginPage:not(.hide)) .skinHeader {
+    display: none !important;
+}*/
+/*Show the top bar when the login page is hidden or absent*/
+body:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):not(:has(#loginPage:not(.hide))) .skinHeader {
+    display: flex !important;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage {
+  background-image: url('/Branding/Splashscreen?format=jpg&foregroundLayer=20.0');
+  background-position: top left;
+  background-size: 200%;
+  background-attachment: fixed;
+  animation: backgroundAnimation 150s infinite alternate;
+  z-index: 2;
+}
+@keyframes backgroundAnimation {
+  0% {
+    background-position: top left;
+  }
+  25% {
+    background-position: bottom right;
+  }
+  50% {
+    background-position: bottom left;
+  }
+  100% {
+    background-position: top left;
+  }
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).skinHeader.semiTransparent.noHeaderRight {
+  background: transparent !important;
+}
+div:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage {
+  margin-top: 0 !important;
+  overflow: hidden scroll;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage h1::after {
+  content: "Sign In";
+  font-size: 32px;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage h1 {
+  font-weight: 700;
+  font-size: 0;
+  margin-bottom: 21.44px;
+  margin-top: 32px !important;
+  text-align: left;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).inputContainer {
+  margin-bottom: 1.8em;
+  margin-top: 1.8em;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .padded-left.padded-right.padded-bottom-page {
+    background: #000000bf;
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    position: absolute;
+    border-radius: 10px;
+    box-sizing: border-box;
+    width: calc(100vw - 42px); /* full width, 21px gap each side */
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    padding: 3em !important;
+}
+@media (max-width: 600px) {
+  :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .padded-left.padded-right.padded-bottom-page {
+    width: calc(100vw - 24px);
+    padding: 1.5em !important;
+  }
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .readOnlyContent {
+  padding: 0 !important;
+  width: 100% !important;
+  height: -webkit-fit-content;
+  height: -moz-fit-content;
+  height: fit-content;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).manualLoginForm {
+  height: 100%;
+  width: 100%;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .inputContainer {
+  background: #333;
+  border-radius: var(--input-roundness);
+  height: 4em;
+  position: relative;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .inputLabel.inputLabelFocused,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .inputLabel:not(.inputLabel-float) {
+  font-size: 0.8em;
+  left: 4%;
+  top: 4%;
+  transform: none;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).visualLoginForm {
+  width: 100%;
+  /*position: relative;*/
+  overflow: hidden;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#divUsers {
+  flex-flow: revert;
+  overflow: scroll visible;
+  justify-content: flex-start;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .emby-input {
+  height: 100%;
+  border: none;
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none !important;
+  padding: 4% !important;
+  font-size: 1.1em;
+  border: none !important;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .inputLabel {
+  position: absolute;
+  top: 50%;
+  left: 4%;
+  transform: translateY(-50%);
+  font-size: 1.5em;
+  font-weight: 300;
+  transition: 0.2s ease;
+  color: var(--theme-base-colour);
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .inputContainer:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .inputContainer:focus-within {
+  background: var(--theme-base-colour);
+}
+/* Even gaps between the sign-in buttons (Sign In, Quick Connect, Forgot Password, ...) */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .block.emby-button {
+  margin: 0 0 1em !important;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .checkboxContainer {
+  margin-bottom: 1.5em;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .readOnlyContent {
+  margin-top: 0 !important;
+}
+/**********/
+
+
+
+/*From Previous CSS*/
+/*********************************/
+
+/*Adjust scrollbar color*/
+*:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--theme-base-colour) #000000;
+}
+/**********/
+
+/*Partially transparent side bar with color
+div.mainDrawer {background-color: rgba(9, 107, 73, 0.855) !important;}
+*/
+/**********/
+
+/* LogoSwap CSS */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).pageTitleWithLogo, :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).pageTitleWithDefaultLogo,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).logoImage, :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).navDrawerLogo, :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).adminDrawerLogo {
+  background-image: url("/logoswap/image?v=1776961687346") !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
+}
+img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)[src*="banner-light"], img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)[src*="banner-dark"],
+img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)[src*="icon-transparent"], :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).imgLogoIcon {
+  content: url("/logoswap/image?v=1776961687346") !important;
+}
+/* END LogoSwap CSS */
+
+/*Size episode preview images in a more compact way*/
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItemImageButton-icon {padding: 0;}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).secondary.listItem-overview.listItemBodyText {height: 61px; margin: 0;}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItemImageButton {margin: auto; font-size: 1.6em !important;}
+@media all and (min-width: 100em){
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItemImage.listItemImage-large.itemAction.lazy {height: 110px;}
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItem-content {height: 115px;}
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).secondary.listItem-overview.listItemBodyText {height: 4em; margin: 0;}
+}
+@media all and (max-width: 100em){
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItemImage.listItemImage-large.itemAction.lazy {height: 80px;}
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).listItem-content {height: 85px;}
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).secondary.listItem-overview.listItemBodyText {height: 2.5em; margin: 0;}
+}
+/**********/
+
+/*Make the cast cards smaller*/
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#castContent .card.overflowPortraitCard.personCard.card-hoverable.card-withuserdata {width: 10% !important; font-size: 90% !important;}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#castContent .card.overflowPortraitCard.personCard.card-withuserdata {width: 10% !important; font-size: 90% !important;}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#castContent .cardTextCentered {width: 9% !important; font-size: 90% !important;}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-input:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-textarea:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).emby-select-withcolor {
+  border-color: #ffffff !important;
+}
+/**********/
+
+/* Rounded cards */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).cardContent,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).cardPadder,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).cardOverlayContainer,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).blurhash-canvas,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).dialog,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemSelectionPanel,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).nowPlayingPageImage {
+    border-radius: var(--rounded-cards) !important;
+}
+/* Rounded selection menu */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemSelectionPanel {
+    border: 2px solid var(--theme-base-colour) !important;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemSelectionPanel .checkboxOutline {
+    margin: 7px !important;
+}
+/**********/
+
+/*Adjust color of general text*/
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).dashboardGeneralForm {
+  color: var(--theme-base-colour);
+}
+/**********/
+
+/*Background blur/image */
+/*.backgroundContainer {
+  background-color: rgba(0, 0, 0, 0.29);
+  background-image: url('https://i.ytimg.com/vi/avCWDDox1nE/maxresdefault.jpg');
+  filter: blur(0px);
+  background-size: cover;
+} */
+/**********/
+
+/*Change Played Indicator color*/
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).playedIndicator {
+  background: var(--watched-indication);
+}
+/**********/
+
+/*Floating Progress Bar
+@import url("https://cdn.jsdelivr.net/gh/n00bcodr/Jellyfish/progress_bar.css");
+*/
+
+/* Floating progress bar */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).innerCardFooter {
+    border-radius: var(--theme-roundness) !important;
+    margin-left: 5px !important;
+    /*margin-right: 20px !important;*/
+    margin-bottom: 5px !important;
+    padding: 5px 15px 5px 5px !important;
+    bottom: 0% !important;
+    background: rgba(0,0,0,0.5) !important;
+    backdrop-filter: blur(var(--theme-blur)) !important;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).fullInnerCardFooter {
+    bottom: 5% !important;
+    width: 50% !important;
+    margin: auto !important;
+    border-radius: 100px !important;
+    padding: 0px !important;
+    backdrop-filter: none !important;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemProgressBar:not(.playbackProgress):not(.transcodingProgress):not(.backgroundProgress) {
+    height: 10px !important;
+    background: var(--theme-progress-bar-background-colour) !important;
+    backdrop-filter: blur(2px) !important;
+    border-radius: 100px !important;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).innerCardFooterClear {
+    background-color: transparent !important;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).innerCardFooter .cardText {
+    padding: 0 0 0 10px !important
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).cardImageContainer .innerCardFooter .itemProgressBar .itemProgressBarForeground {
+    background: var(--theme-progress-bar-colour) !important;
+}
+
+/****************************************************/
+/* Buttons that look like buttons (2026-12-13)
+   Adds a soft top-to-bottom shine, a darker green "lip" under each pill
+   and a drop shadow, so buttons sit above the page. Hover brightens and
+   lifts them a little; pressing pushes them down. Pill shape and
+   #096b48 green are unchanged. Restart/Shutdown/Delete keep their own
+   colours. To turn it all off, delete this block. */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):root {
+    --button-lip-colour: #04452e;   /* darker green under each button */
+    --button-shine: linear-gradient(180deg,
+        rgba(255, 255, 255, .18) 0%,
+        rgba(255, 255, 255, .05) 45%,
+        rgba(0, 0, 0, .06) 55%,
+        rgba(0, 0, 0, .22) 100%);
+    --button-depth:
+        inset 0 1px 0 rgba(255, 255, 255, .30),
+        inset 0 -2px 0 rgba(0, 0, 0, .22),
+        0 3px 0 var(--button-lip-colour),
+        0 6px 14px rgba(0, 0, 0, .45);
+    --button-depth-hover:
+        inset 0 1px 0 rgba(255, 255, 255, .35),
+        inset 0 -2px 0 rgba(0, 0, 0, .22),
+        0 4px 0 var(--button-lip-colour),
+        0 9px 18px rgba(0, 0, 0, .5);
+    --button-depth-pressed:
+        inset 0 2px 5px rgba(0, 0, 0, .45),
+        0 1px 0 var(--button-lip-colour),
+        0 2px 4px rgba(0, 0, 0, .4);
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).raised:not(.btnDelete, #btnRestartServer, #btnShutdown),
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).fab,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailButton,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).button-submit,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#skipIntro .emby-button {
+    background-color: var(--theme-menu-background-colour) !important;
+    border-radius: var(--theme-roundness) !important;
+    color: var(--theme-text-colour) !important;
+    background-image: var(--button-shine) !important;
+    border: 1px solid rgba(0, 0, 0, .35) !important;
+    box-shadow: var(--button-depth) !important;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, .45);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).raised:not(.btnDelete, #btnRestartServer, #btnShutdown):hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).fab:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailButton:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).button-submit:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).button-submit:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).raised.show-focus:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailButton.show-focus:focus,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#skipIntro .emby-button:hover {
+    background-color: var(--theme-menu-background-colour) !important;
+    filter: brightness(1.15);
+    transform: translateY(-1px) !important;
+    box-shadow: var(--button-depth-hover) !important;
+}
+
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).raised:not(.btnDelete, #btnRestartServer, #btnShutdown):active,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).fab:active,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailButton:active,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).button-submit:active,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#skipIntro .emby-button:active {
+    filter: brightness(.95);
+    transform: translateY(2px) !important;
+    box-shadow: var(--button-depth-pressed) !important;
+}
+/**********/
+
+/* @always-on */
+/****************************************************/
+/* Buttons with a KefinTweaks skin (2026-12-14)
+   Same depth as above, but the colour comes from the skin: only light and
+   shadow are added on top, so hover and press keep the skin's colour. */
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).raised:not(.btnDelete, #btnRestartServer, #btnShutdown),
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).fab,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).detailButton,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).button-submit,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *)#skipIntro .emby-button {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .25),
+        inset 0 14px 14px -12px rgba(255, 255, 255, .18),
+        inset 0 -12px 14px -10px rgba(0, 0, 0, .35),
+        0 3px 0 rgba(0, 0, 0, .45),
+        0 6px 14px rgba(0, 0, 0, .45) !important;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, .45);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease !important;
+}
+
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).raised:not(.btnDelete, #btnRestartServer, #btnShutdown):hover,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).raised:not(.btnDelete, #btnRestartServer, #btnShutdown):focus-visible,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).fab:hover,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).fab:focus-visible,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).detailButton:hover,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).detailButton:focus-visible,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).button-submit:hover,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).button-submit:focus-visible,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *)#skipIntro .emby-button:hover,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *)#skipIntro .emby-button:focus-visible {
+    filter: brightness(1.15);
+    transform: translateY(-1px) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .3),
+        inset 0 14px 14px -12px rgba(255, 255, 255, .22),
+        inset 0 -12px 14px -10px rgba(0, 0, 0, .35),
+        0 4px 0 rgba(0, 0, 0, .45),
+        0 9px 18px rgba(0, 0, 0, .5) !important;
+}
+
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).raised:not(.btnDelete, #btnRestartServer, #btnShutdown):active,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).fab:active,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).detailButton:active,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).button-submit:active,
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *)#skipIntro .emby-button:active {
+    filter: brightness(.95);
+    transform: translateY(2px) !important;
+    box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, .5),
+        0 1px 0 rgba(0, 0, 0, .45),
+        0 2px 4px rgba(0, 0, 0, .4) !important;
+}
+/* @end-always-on */
