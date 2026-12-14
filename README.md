@@ -19,20 +19,26 @@ How `mycss_v12.css` works with other plugins:
 
 Here's some photos of my setup:
 
-Screenshots of `mycss_v12.css` with Jellyfin's Dark theme and no KefinTweaks skin (sample library):
+Screenshots of `mycss_v12.css` with Jellyfin's Dark theme and no KefinTweaks skin. The library is a made-up demo; see [screenshots/demo-library](screenshots/demo-library) to rebuild it.
 
-**Sign-in page**
+**Sign-in page** (the background slowly pans across the server's splash screen)
 
-<img width="720" alt="Sign-in page with raised green buttons" src="screenshots/1-sign-in.png" />
+<img width="720" alt="Sign-in page over the library splash screen, with raised green buttons" src="screenshots/1-sign-in.png" />
 
 **Home**
 
-<img width="720" alt="Home page with rounded poster cards" src="screenshots/2-home.png" />
+<img width="720" alt="Home page with library covers, Continue Watching and Next Up" src="screenshots/2-home.png" />
 
-**Item details**
+**Movie details**
 
-<img width="720" alt="Item details page with labelled raised buttons under the poster" src="screenshots/3-details.png" />
+<img width="720" alt="Movie details page with labelled raised buttons" src="screenshots/3-details.png" />
 
-**Phone: item details and side menu**
+<img width="720" alt="Cast and crew and More Like This on the movie details page" src="screenshots/3b-cast.png" />
 
-<img width="300" alt="Item details on a phone" src="screenshots/4-details-phone.png" /> <img width="300" alt="Side menu open on a phone" src="screenshots/5-menu-phone.png" />
+**Show details**
+
+<img width="720" alt="Show details page with Next Up" src="screenshots/6-series.png" />
+
+**Phone: movie details and side menu**
+
+<img width="300" alt="Movie details on a phone" src="screenshots/4-details-phone.png" /> <img width="300" alt="Side menu open on a phone" src="screenshots/5-menu-phone.png" />
