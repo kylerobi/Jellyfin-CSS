@@ -682,7 +682,6 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
     }
 }
 @supports (animation-timeline: scroll()) {
-    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed,
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).skinHeader:not(.osdHeader) {
         animation: topBarFrost linear both;
         animation-timeline: scroll(root block);
@@ -690,13 +689,112 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
     }
 }
 @supports not (animation-timeline: scroll()) {
-    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed,
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).skinHeader:not(.osdHeader) {
         background-color: color-mix(in srgb, var(--theme-background-colour) 72%, transparent) !important;
         backdrop-filter: blur(var(--theme-blur)) saturate(1.2);
         -webkit-backdrop-filter: blur(var(--theme-blur)) saturate(1.2);
         box-shadow: 0 1px 0 rgba(255, 255, 255, .06), 0 6px 18px rgba(0, 0, 0, .35) !important;
     }
+}
+
+/* Top bar (Jellyfin 12): a slim floating glass bar with hairline edges.
+   Icons stay plain and get a soft halo on hover; the profile picture has a
+   thin ring in the theme colour. The glass darkens as the page scrolls. */
+@property --top-bar-fill {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 40%;
+}
+@keyframes topBarPillSolid {
+    to { --top-bar-fill: 80%; }
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed {
+    background: transparent !important;
+    box-shadow: none !important;
+    pointer-events: none;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+    pointer-events: auto;
+    margin: max(.5rem, env(safe-area-inset-top)) .75rem 0;
+    padding: 0 .5rem !important;
+    min-height: 3.2rem;
+    gap: .15rem;
+    border-radius: var(--theme-roundness);
+    border: 1px solid rgba(255, 255, 255, .08);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 70%),
+        color-mix(in srgb, var(--theme-background-colour) var(--top-bar-fill, 60%), transparent);
+    backdrop-filter: blur(calc(var(--theme-blur) * 1.5)) saturate(1.3);
+    -webkit-backdrop-filter: blur(calc(var(--theme-blur) * 1.5)) saturate(1.3);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .07),
+        inset 0 -1px 0 color-mix(in srgb, var(--theme-base-colour) 45%, transparent),
+        0 12px 32px -14px rgba(0, 0, 0, .7);
+}
+@supports (animation-timeline: scroll()) {
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+        animation: topBarPillSolid linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 160px;
+    }
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiIconButton-root {
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    margin: 0 .05rem;
+    opacity: .85;
+    transition: background-color .25s ease, opacity .25s ease, box-shadow .25s ease;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiIconButton-root:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiIconButton-root:focus-visible,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiIconButton-root[aria-expanded="true"] {
+    opacity: 1;
+    background: rgba(255, 255, 255, .08);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10);
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiIconButton-root .MuiAvatar-root {
+    width: 2.1rem;
+    height: 2.1rem;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-background-colour) 80%, transparent), 0 0 0 3px var(--theme-base-colour);
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiIconButton-root:has(.MuiAvatar-root) {
+    opacity: 1;
+    background: none;
+    box-shadow: none;
+    margin-left: .35rem;
+}
+/* Media Bar plugin: the banner starts below the top bar instead of behind it */
+body:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):has(#slides-container) {
+    --top-bar-space: calc(max(.5rem, env(safe-area-inset-top)) + 3.4rem + .6rem);
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#slides-container {
+    top: var(--top-bar-space) !important;
+}
+body:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):has(#slides-container) .homeSectionsContainer {
+    padding-top: var(--top-bar-space);
+}
+/* Sign-in page: no bar, so the splash screen shows edge to edge */
+body:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):has(#loginPage:not(.hide)) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+/* Desktop links (logo, Favorites, libraries): quiet text with a soft pill on hover */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiButton-root {
+    border-radius: var(--theme-roundness);
+    padding: .3rem .85rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+    opacity: .85;
+    transition: background-color .25s ease, opacity .25s ease;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiButton-root:hover,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiButton-root:focus-visible {
+    opacity: 1;
+    background: rgba(255, 255, 255, .08);
 }
 
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .backdropImage {
@@ -1250,26 +1348,24 @@ img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *
    #096b48 green are unchanged. Restart/Shutdown/Delete keep their own
    colours. To turn it all off, delete this block. */
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):root {
-    --button-lip-colour: #04452e;   /* darker green under each button */
+    --button-lip-colour: color-mix(in srgb, var(--theme-base-colour) 55%, black);   /* darker shade under each button */
     --button-shine: linear-gradient(180deg,
-        rgba(255, 255, 255, .18) 0%,
-        rgba(255, 255, 255, .05) 45%,
-        rgba(0, 0, 0, .06) 55%,
-        rgba(0, 0, 0, .22) 100%);
+        rgba(255, 255, 255, .12) 0%,
+        rgba(255, 255, 255, .03) 50%,
+        rgba(0, 0, 0, .10) 100%);
     --button-depth:
-        inset 0 1px 0 rgba(255, 255, 255, .30),
-        inset 0 -2px 0 rgba(0, 0, 0, .22),
-        0 3px 0 var(--button-lip-colour),
-        0 6px 14px rgba(0, 0, 0, .45);
+        inset 0 1px 0 rgba(255, 255, 255, .20),
+        0 2px 0 var(--button-lip-colour),
+        0 6px 16px -4px rgba(0, 0, 0, .45);
     --button-depth-hover:
-        inset 0 1px 0 rgba(255, 255, 255, .35),
-        inset 0 -2px 0 rgba(0, 0, 0, .22),
-        0 4px 0 var(--button-lip-colour),
-        0 9px 18px rgba(0, 0, 0, .5);
+        inset 0 1px 0 rgba(255, 255, 255, .26),
+        0 2px 0 var(--button-lip-colour),
+        0 10px 22px -6px rgba(0, 0, 0, .5),
+        0 0 18px -6px color-mix(in srgb, var(--theme-base-colour) 80%, transparent);
     --button-depth-pressed:
-        inset 0 2px 5px rgba(0, 0, 0, .45),
-        0 1px 0 var(--button-lip-colour),
-        0 2px 4px rgba(0, 0, 0, .4);
+        inset 0 2px 4px rgba(0, 0, 0, .35),
+        0 0 0 var(--button-lip-colour),
+        0 2px 6px rgba(0, 0, 0, .35);
 }
 
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).raised:not(.btnDelete, #btnRestartServer, #btnShutdown),
@@ -1281,10 +1377,11 @@ img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *
     border-radius: var(--theme-roundness) !important;
     color: var(--theme-text-colour) !important;
     background-image: var(--button-shine) !important;
-    border: 1px solid rgba(0, 0, 0, .35) !important;
+    border: 1px solid rgba(255, 255, 255, .06) !important;
     box-shadow: var(--button-depth) !important;
+    letter-spacing: .02em;
     text-shadow: 0 1px 1px rgba(0, 0, 0, .45);
-    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease !important;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
 }
 
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).raised:not(.btnDelete, #btnRestartServer, #btnShutdown):hover,
@@ -1296,7 +1393,7 @@ img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).detailButton.show-focus:focus,
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#skipIntro .emby-button:hover {
     background-color: var(--theme-menu-background-colour) !important;
-    filter: brightness(1.15);
+    filter: brightness(1.08);
     transform: translateY(-1px) !important;
     box-shadow: var(--button-depth-hover) !important;
 }
@@ -1309,6 +1406,63 @@ img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *
     filter: brightness(.95);
     transform: translateY(2px) !important;
     box-shadow: var(--button-depth-pressed) !important;
+}
+/**********/
+
+/****************************************************/
+/* Elegant finish
+   Softer type, quiet shadows and slow, smooth hovers across the pages. */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sectionTitle,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).readOnlyContent h2 {
+    font-weight: 600 !important;
+    letter-spacing: .01em;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).sectionTitle {
+    color: color-mix(in srgb, var(--theme-text-colour) 92%, transparent);
+}
+
+/* Cards float a little and rise gently on hover */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).card:not(.dashboardSection .card) .cardScalable {
+    border-radius: var(--rounded-cards);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .05);
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease;
+}
+@media (hover: hover) {
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).card:not(.dashboardSection .card):hover .cardScalable {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 34px -14px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .10);
+    }
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).cardText {
+    letter-spacing: .01em;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).cardText-secondary {
+    opacity: .7;
+}
+
+/* Sign-in box: frosted glass with a hairline edge */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage .padded-left.padded-right.padded-bottom-page {
+    background: color-mix(in srgb, var(--theme-background-colour) 62%, transparent) !important;
+    backdrop-filter: blur(calc(var(--theme-blur) * 1.5)) saturate(1.2);
+    -webkit-backdrop-filter: blur(calc(var(--theme-blur) * 1.5)) saturate(1.2);
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: calc(var(--theme-roundness) * .75) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 60px -20px rgba(0, 0, 0, .8);
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)#loginPage h1 {
+    font-weight: 600 !important;
+    letter-spacing: .01em;
+}
+
+/* Item pages: lighter title weight and softer secondary text */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemName.infoText.parentNameLast,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).nameContainer .itemName {
+    font-weight: 600;
+    letter-spacing: .005em;
+}
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemMiscInfo,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).itemOverview {
+    opacity: .9;
 }
 /**********/
 
