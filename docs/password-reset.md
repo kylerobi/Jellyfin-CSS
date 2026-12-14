@@ -2,7 +2,7 @@
 
 The [Password Reset](https://github.com/kylerobi/jellyfin-plugin-password-reset) plugin's **Forgot password** and **reset** pages are separate pages, so Jellyfin's Custom CSS (Dashboard → General → Branding) doesn't reach them. Its **add-your-email** prompt shows inside the web client, so it gets both.
 
-The plugin's defaults already match this theme: green `#096b48`, `2rem` rounding, `8px` text boxes, a `#000000bf` blurred box and your splash screen behind it.
+The plugin's defaults already match this theme: green `#096b48`, `2rem` rounding, `8px` text boxes, a `#000000bf` blurred box and the server's splash screen behind it.
 
 ## Matching the button shading
 
@@ -50,4 +50,4 @@ Change the colours with the `--pr-*` variables in a `:root { }` block in the sam
 | `--pr-round` | `2rem` | Box and button rounding |
 | `--pr-field-round` | `8px` | Text box rounding |
 | `--pr-box` | `#000000bf` | The box everything sits in |
-| `--pr-background` | your splash screen | Page background (`none` for plain) |
+| `--pr-background` | the splash screen | Page background (`none` for plain) |

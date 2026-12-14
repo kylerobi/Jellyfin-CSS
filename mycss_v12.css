@@ -4,7 +4,7 @@
    - Blocks between "@always-on" and "@end-always-on" apply all the time
      (variables, hidden Play All, focus outline, and the button shading
      used with a skin, which keeps the skin's own button colours).
-   - Everything else is Kyle's own theme (layout, header, login box,
+   - Everything else is the theme itself (layout, header, login box,
      detail page, cards...). Its selectors carry
      :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)
      so it only applies when no KefinTweaks skin is chosen ("Jellyfin Default").
@@ -15,7 +15,7 @@
 
 /* @always-on */
 /* Icon packs. An @import only works here, above every other rule.
-   Both are off (Kyle took them out on 2026-12-11), so Jellyfin's default Material icons show.
+   Both are off, so Jellyfin's default Material icons show.
    Turn on ONE of them, not both: together they show the wrong icons. */
 /*@import url("https://cdn.jsdelivr.net/gh/prayag17/Jellyfin-Icons/Font%20Awesome/solid.css");*/
 /*@import url("https://cdn.jsdelivr.net/gh/prayag17/Jellyfin-Icons/round.css");*/
@@ -308,7 +308,7 @@ html:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) 
     background: var(--theme-menu-shadow-colour) !important;
 }
 
-/* Side menu (hamburger) - 2026-12-14
+/* Side menu (hamburger)
    A solid frosted panel instead of a see-through one, rounded on the right,
    with the page dimmed behind it. The open page gets a green pill. */
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiDrawer-modal > .MuiBackdrop-root {
@@ -1208,7 +1208,7 @@ img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *
 }
 
 /****************************************************/
-/* Buttons that look like buttons (2026-12-13)
+/* Raised buttons
    Adds a soft top-to-bottom shine, a darker green "lip" under each pill
    and a drop shadow, so buttons sit above the page. Hover brightens and
    lifts them a little; pressing pushes them down. Pill shape and
@@ -1279,7 +1279,7 @@ img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *
 
 /* @always-on */
 /****************************************************/
-/* Buttons with a KefinTweaks skin (2026-12-14)
+/* Buttons with a KefinTweaks skin
    Same depth as above, but the colour comes from the skin: only light and
    shadow are added on top, so hover and press keep the skin's colour. */
 :where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).raised:not(.btnDelete, #btnRestartServer, #btnShutdown),

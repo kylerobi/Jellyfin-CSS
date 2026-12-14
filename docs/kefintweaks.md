@@ -1,17 +1,17 @@
 # KefinTweaks
 
-`mycss_v12.css` is built to sit alongside [KefinTweaks](https://github.com/ranaldsgift/KefinTweaks) skins.
+`mycss_v12.css` works alongside [KefinTweaks](https://github.com/ranaldsgift/KefinTweaks) skins.
 
 ## Skins
 
 KefinTweaks marks every skin stylesheet it loads with `data-kefin-skin`. The CSS checks for that:
 
-| KefinTweaks skin | What you get |
+| KefinTweaks skin | Result |
 |---|---|
 | **Jellyfin Default** (no skin) | The full theme: green pill buttons, header pills, login box, detail page layout, frosted side menu, rounded cards. |
 | **Any other skin** (ElegantFin, NetFin, GlassFin, Zombie...) | The skin's own layout and colours, including its colour schemes. Only a colour-neutral button shading is added: a light top edge, a darker bottom edge, a drop shadow, and a lift on hover / press-down on click. Hover and pressed colours stay the skin's. |
 
-How it's done, if you edit the file:
+How it works, for anyone editing the file:
 
 - Blocks between `/* @always-on */` and `/* @end-always-on */` apply with every skin. Keep them colour-neutral.
 - Every other selector starts with
@@ -21,7 +21,7 @@ How it's done, if you edit the file:
 
 ## Jellyfin themes (Settings → Display → Theme)
 
-With "Jellyfin Default" and the **Dark** theme you get the green. Any other Jellyfin theme (Purple Haze, Blue Radiance, Light, WMC, Apple TV) swaps the green, background and text colours for that theme's own palette (`--jf-palette-*`), and keeps the layout. The Light theme looks a little off in places, because the login box and some text use fixed dark colours.
+With "Jellyfin Default" and the **Dark** theme, the theme is green. Any other Jellyfin theme (Purple Haze, Blue Radiance, Light, WMC, Apple TV) swaps the green, background and text colours for that theme's own palette (`--jf-palette-*`), and keeps the layout. With the Light theme, the login box and some text keep fixed dark colours.
 
 ## Watchlist button
 
