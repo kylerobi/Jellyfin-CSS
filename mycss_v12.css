@@ -801,6 +801,16 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
     background: var(--theme-base-colour) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 8px color-mix(in srgb, var(--theme-base-colour) 45%, transparent) !important;
 }
+/* The open page, for header links that don't use aria-current: Jellyfin's own links switch to colorPrimary, and Jellyfin Enhanced's header icons are matched by the page that is showing */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root .MuiStack-root .MuiButton-root.MuiButton-colorPrimary,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):has(.page:not(.hide) #je-native-tab-panel-calendar.is-active) .MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root #je-native-tab-link-calendar,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):has(.page:not(.hide) #je-native-tab-panel-requests.is-active) .MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root #je-native-tab-link-requests,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):has(.page:not(.hide) #je-native-tab-panel-recommendations.is-active) .MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root #je-native-tab-link-recommendations {
+    opacity: 1 !important;
+    color: #fff !important;
+    background: var(--theme-base-colour) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 8px color-mix(in srgb, var(--theme-base-colour) 45%, transparent) !important;
+}
 @media (max-width: 480px) {
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
         margin-left: .5rem;
@@ -808,8 +818,8 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
         padding: 0 .3rem !important;
     }
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiIconButton-root, .headerButton, .paper-icon-button-light) {
-        width: 2.55rem !important;
-        height: 2.55rem !important;
+        width: 2.25rem !important;
+        height: 2.25rem !important;
         margin: 0 !important;
     }
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed :is(.MuiToolbar-root, .MuiToolbar-root :is(.MuiBox-root, .MuiStack-root, .customTabsIconGroup)) {
