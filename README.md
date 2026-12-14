@@ -19,7 +19,20 @@ How `mycss_v12.css` works with other plugins:
 
 Here's some photos of my setup:
 
-<img width="1727" height="1161" alt="Screenshot 2026-01-05 at 7 33 13 PM" src="https://github.com/user-attachments/assets/aae352a4-30bf-4786-8917-0ecc419efbd0" />
-<img width="1727" height="1161" alt="Screenshot 2026-01-05 at 7 33 19 PM" src="https://github.com/user-attachments/assets/c9dd10a2-69b4-4abf-a9b1-f11981950fa9" />
-<img width="1727" height="1161" alt="Screenshot 2026-01-05 at 7 33 35 PM" src="https://github.com/user-attachments/assets/27f19d96-eee9-4e6b-8546-5195515a8968" />
-<img width="1727" height="1161" alt="Screenshot 2026-01-05 at 7 34 34 PM" src="https://github.com/user-attachments/assets/de6949fa-dce2-4456-9149-8e35f4dec8a2" />
+Screenshots of `mycss_v12.css` with Jellyfin's Dark theme and no KefinTweaks skin (sample library):
+
+**Sign-in page**
+
+<img width="720" alt="Sign-in page with raised green buttons" src="screenshots/1-sign-in.png" />
+
+**Home**
+
+<img width="720" alt="Home page with rounded poster cards" src="screenshots/2-home.png" />
+
+**Item details**
+
+<img width="720" alt="Item details page with labelled raised buttons under the poster" src="screenshots/3-details.png" />
+
+**Phone: item details and side menu**
+
+<img width="300" alt="Item details on a phone" src="screenshots/4-details-phone.png" /> <img width="300" alt="Side menu open on a phone" src="screenshots/5-menu-phone.png" />
