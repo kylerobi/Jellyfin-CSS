@@ -749,9 +749,10 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
     display: contents !important;
 }
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiIconButton-root, .headerButton, .paper-icon-button-light) {
-    width: 2.3rem;
-    height: 2.3rem;
-    min-width: 0;
+    width: 2.3rem !important;
+    height: 2.3rem !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
     flex: 0 0 auto;
@@ -806,12 +807,12 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
         padding: 0 .3rem !important;
     }
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiIconButton-root, .headerButton, .paper-icon-button-light) {
-        width: 2.05rem;
-        height: 2.05rem;
+        width: 2.05rem !important;
+        height: 2.05rem !important;
         margin: 0 !important;
     }
-    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiBox-root, .MuiStack-root, .customTabsIconGroup) {
-        gap: 0;
+    :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed :is(.MuiToolbar-root, .MuiToolbar-root :is(.MuiBox-root, .MuiStack-root, .customTabsIconGroup)) {
+        gap: 0 !important;
     }
     /* Too many icons for the width: the row scrolls sideways instead of wrapping */
     :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root > .MuiBox-root:not(:has(.MuiAvatar-root)) {
@@ -847,7 +848,7 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
     opacity: 1;
     background: none !important;
     box-shadow: none !important;
-    margin-left: .3rem !important;
+    margin-left: 0 !important;
 }
 /* Media Bar plugin: the banner starts below the top bar instead of behind it */
 body:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *):has(#slides-container) {
@@ -1604,3 +1605,10 @@ img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *
         0 2px 4px rgba(0, 0, 0, .4) !important;
 }
 /* @end-always-on */
+/* KefinTweaks desktop menu button (hamburgerMenu): KefinTweaks makes it position: fixed, so it takes no room and sits on the server name. Put it back in the row. */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root > button[data-kefin-desktop-hamburger] {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    margin-right: .3rem !important;
+}
