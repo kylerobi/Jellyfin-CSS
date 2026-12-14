@@ -1,0 +1,21 @@
+# Custom Tabs, Custom Menu Links and other plugins
+
+## Custom Tabs
+
+[Custom Tabs](https://github.com/kylerobi/jellyfin-plugin-custom-tabs) adds tabs to the header. They're normal Jellyfin header tabs, so the theme's header styling (rounded, blurred green pills, 60px tall on desktop) applies to them. Tick **Match the theme colour** on a tab's image so it's drawn in the tab text colour like the built-in icons.
+
+## Custom Menu Links
+
+[Custom Menu Links](https://github.com/kylerobi/jellyfin-plugin-custom-menu-links) adds links to the side (hamburger) menu. They're styled like every other menu entry: the menu is a frosted dark panel with a rounded right edge, the page behind it is dimmed, and the open page is a raised green pill. Images set to match the theme colour follow the menu's text colour.
+
+## LogoSwap
+
+The "LogoSwap CSS" block swaps the Jellyfin logo for the LogoSwap plugin's image in the header, the side menu and the dashboard. The `?v=` number in its URLs comes from LogoSwap. Copy a fresh block from LogoSwap's settings if you upload a new logo.
+
+## Skip intro button
+
+The skip button (`#skipIntro`) gets the same green raised pill. `--skip-hide-duration` in `:root` sets how long it stays on screen.
+
+## Jellyfish progress bar
+
+The `@import` of Jellyfish's floating progress bar is commented out (an `@import` only works at the very top of the file). The floating progress bar is built into the CSS instead.
