@@ -19,3 +19,21 @@ The skip button (`#skipIntro`) gets the same green raised pill. `--skip-hide-dur
 ## Jellyfish progress bar
 
 The `@import` of Jellyfish's floating progress bar is commented out (an `@import` only works at the very top of the file). The floating progress bar is built into the CSS instead.
+
+## Media Bar
+
+[Media Bar](https://github.com/IAmParadox27/jellyfin-plugin-media-bar) shows a rotating banner at the top of the home page. With `mycss_v12.css` the banner starts below the floating top bar instead of behind it:
+
+```css
+body:has(#slides-container) {
+    --top-bar-space: calc(max(.5rem, env(safe-area-inset-top)) + 3.4rem + .6rem);
+}
+#slides-container {
+    top: var(--top-bar-space) !important;
+}
+body:has(#slides-container) .homeSectionsContainer {
+    padding-top: var(--top-bar-space);
+}
+```
+
+The banner's own gear menu has more options (Motion effects, Sync page backdrop, Layout, trailers).
