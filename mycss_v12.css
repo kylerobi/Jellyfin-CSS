@@ -664,6 +664,15 @@ progress:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin
     box-shadow: unset;
 }
 
+/* Top bar: frosted glass, so its icons stay readable when the page scrolls under it */
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed,
+:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).skinHeader:not(.osdHeader) {
+    background-color: color-mix(in srgb, var(--theme-background-colour) 72%, transparent) !important;
+    backdrop-filter: blur(var(--theme-blur)) saturate(1.2);
+    -webkit-backdrop-filter: blur(var(--theme-blur)) saturate(1.2);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .06), 0 6px 18px rgba(0, 0, 0, .35) !important;
+}
+
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).layout-desktop .backdropImage {
     filter: blur(5px);
     -webkit-filter: blur(5px);
