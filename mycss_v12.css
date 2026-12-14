@@ -1615,6 +1615,91 @@ img:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *
         0 1px 0 rgba(0, 0, 0, .45),
         0 2px 4px rgba(0, 0, 0, .4) !important;
 }
+/* The open page with a KefinTweaks skin
+   Jellyfin marks its own open tab (Favorites, libraries) with .MuiButton-colorPrimary and every
+   skin styles that, but not the Custom Tabs tabs (aria-current="page") or the Jellyfin Enhanced
+   icons (no marker; their page panel is .is-active). These give them the skin's own look, with
+   the skin's own colours. */
+/* Custom Tabs' own faint white fill is not part of any skin's look */
+:where(html:has([data-kefin-skin]), html:has([data-kefin-skin]) *).MuiAppBar-root .MuiToolbar-root [id^="customTabButton_"][aria-current="page"]:not(.MuiButton-colorPrimary) {
+    background-color: transparent;
+}
+/* Most skins leave the open tab to Jellyfin: the primary colour as text */
+:where(html:has([data-kefin-skin]):not(:has(link:is([data-skin="NetFin"],[data-skin="ElegantFin"],[data-skin="NeutralFin"],[data-skin="Jellyfish"],[data-skin="Abyss"],[data-skin="Better Jellyfin UI"],[data-skin="Zombie"]))), html:has([data-kefin-skin]):not(:has(link:is([data-skin="NetFin"],[data-skin="ElegantFin"],[data-skin="NeutralFin"],[data-skin="Jellyfish"],[data-skin="Abyss"],[data-skin="Better Jellyfin UI"],[data-skin="Zombie"]))) *).MuiAppBar-root .MuiToolbar-root [aria-current="page"],
+:where(html:has([data-kefin-skin]):not(:has(link:is([data-skin="NetFin"],[data-skin="ElegantFin"],[data-skin="NeutralFin"],[data-skin="Jellyfish"],[data-skin="Abyss"],[data-skin="Better Jellyfin UI"],[data-skin="Zombie"]))), html:has([data-kefin-skin]):not(:has(link:is([data-skin="NetFin"],[data-skin="ElegantFin"],[data-skin="NeutralFin"],[data-skin="Jellyfish"],[data-skin="Abyss"],[data-skin="Better Jellyfin UI"],[data-skin="Zombie"]))) *):has(.page:not(.hide) #je-native-tab-panel-calendar.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-calendar,
+:where(html:has([data-kefin-skin]):not(:has(link:is([data-skin="NetFin"],[data-skin="ElegantFin"],[data-skin="NeutralFin"],[data-skin="Jellyfish"],[data-skin="Abyss"],[data-skin="Better Jellyfin UI"],[data-skin="Zombie"]))), html:has([data-kefin-skin]):not(:has(link:is([data-skin="NetFin"],[data-skin="ElegantFin"],[data-skin="NeutralFin"],[data-skin="Jellyfish"],[data-skin="Abyss"],[data-skin="Better Jellyfin UI"],[data-skin="Zombie"]))) *):has(.page:not(.hide) #je-native-tab-panel-requests.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-requests,
+:where(html:has([data-kefin-skin]):not(:has(link:is([data-skin="NetFin"],[data-skin="ElegantFin"],[data-skin="NeutralFin"],[data-skin="Jellyfish"],[data-skin="Abyss"],[data-skin="Better Jellyfin UI"],[data-skin="Zombie"]))), html:has([data-kefin-skin]):not(:has(link:is([data-skin="NetFin"],[data-skin="ElegantFin"],[data-skin="NeutralFin"],[data-skin="Jellyfish"],[data-skin="Abyss"],[data-skin="Better Jellyfin UI"],[data-skin="Zombie"]))) *):has(.page:not(.hide) #je-native-tab-panel-recommendations.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-recommendations {
+    color: var(--jf-palette-primary-main) !important;
+}
+/* NetFin: .MuiStack-root > a.MuiButton-colorPrimary { background-color: var(--activeColor) } */
+:where(html:has(link[data-skin="NetFin"]), html:has(link[data-skin="NetFin"]) *).MuiAppBar-root .MuiToolbar-root [aria-current="page"],
+:where(html:has(link[data-skin="NetFin"]), html:has(link[data-skin="NetFin"]) *):has(.page:not(.hide) #je-native-tab-panel-calendar.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-calendar,
+:where(html:has(link[data-skin="NetFin"]), html:has(link[data-skin="NetFin"]) *):has(.page:not(.hide) #je-native-tab-panel-requests.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-requests,
+:where(html:has(link[data-skin="NetFin"]), html:has(link[data-skin="NetFin"]) *):has(.page:not(.hide) #je-native-tab-panel-recommendations.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-recommendations {
+    color: white !important;
+    background-color: var(--activeColor) !important;
+}
+/* ElegantFin, NeutralFin: .MuiButton-colorPrimary */
+:where(html:has(link[data-skin="ElegantFin"], link[data-skin="NeutralFin"]), html:has(link[data-skin="ElegantFin"], link[data-skin="NeutralFin"]) *).MuiAppBar-root .MuiToolbar-root [aria-current="page"],
+:where(html:has(link[data-skin="ElegantFin"], link[data-skin="NeutralFin"]), html:has(link[data-skin="ElegantFin"], link[data-skin="NeutralFin"]) *):has(.page:not(.hide) #je-native-tab-panel-calendar.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-calendar,
+:where(html:has(link[data-skin="ElegantFin"], link[data-skin="NeutralFin"]), html:has(link[data-skin="ElegantFin"], link[data-skin="NeutralFin"]) *):has(.page:not(.hide) #je-native-tab-panel-requests.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-requests,
+:where(html:has(link[data-skin="ElegantFin"], link[data-skin="NeutralFin"]), html:has(link[data-skin="ElegantFin"], link[data-skin="NeutralFin"]) *):has(.page:not(.hide) #je-native-tab-panel-recommendations.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-recommendations {
+    background: var(--btnSubmitColor) !important;
+    border: solid var(--btnSubmitBorderColor) var(--borderWidth) !important;
+    color: #fff !important;
+}
+/* Jellyfish: header .MuiToolbar-root .MuiButton-textPrimary.MuiButton-colorPrimary (+ ::after bar) */
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *).MuiAppBar-root .MuiToolbar-root [aria-current="page"],
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *):has(.page:not(.hide) #je-native-tab-panel-calendar.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-calendar,
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *):has(.page:not(.hide) #je-native-tab-panel-requests.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-requests,
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *):has(.page:not(.hide) #je-native-tab-panel-recommendations.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-recommendations {
+    position: relative;
+    color: #fff !important;
+    fill: currentColor;
+    background-color: rgba(var(--primary-r), var(--primary-g), var(--primary-b), .16) !important;
+    box-shadow: inset 0 0 0 1px rgba(var(--primary-r), var(--primary-g), var(--primary-b), .28) !important;
+}
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *).MuiAppBar-root .MuiToolbar-root [aria-current="page"] :is(svg, span),
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *):has(.page:not(.hide) #je-native-tab-panel-calendar.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-calendar :is(svg, span),
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *):has(.page:not(.hide) #je-native-tab-panel-requests.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-requests :is(svg, span),
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *):has(.page:not(.hide) #je-native-tab-panel-recommendations.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-recommendations :is(svg, span) {
+    color: #fff !important;
+    fill: currentColor;
+}
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *).MuiAppBar-root .MuiToolbar-root [aria-current="page"]::after,
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *):has(.page:not(.hide) #je-native-tab-panel-calendar.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-calendar::after,
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *):has(.page:not(.hide) #je-native-tab-panel-requests.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-requests::after,
+:where(html:has(link[data-skin="Jellyfish"]), html:has(link[data-skin="Jellyfish"]) *):has(.page:not(.hide) #je-native-tab-panel-recommendations.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-recommendations::after {
+    content: "";
+    position: absolute;
+    left: 28%;
+    right: 28%;
+    bottom: 3px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--primary-accent-color);
+    box-shadow: 0 0 10px var(--primary-accent-color);
+}
+/* Abyss (dark): .MuiToolbar-root .MuiButton-root.MuiButton-colorPrimary */
+:where(html[data-theme="dark"]:has(link[data-skin="Abyss"]), html[data-theme="dark"]:has(link[data-skin="Abyss"]) *).MuiAppBar-root .MuiToolbar-root [aria-current="page"],
+:where(html[data-theme="dark"]:has(link[data-skin="Abyss"]), html[data-theme="dark"]:has(link[data-skin="Abyss"]) *):has(.page:not(.hide) #je-native-tab-panel-calendar.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-calendar,
+:where(html[data-theme="dark"]:has(link[data-skin="Abyss"]), html[data-theme="dark"]:has(link[data-skin="Abyss"]) *):has(.page:not(.hide) #je-native-tab-panel-requests.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-requests,
+:where(html[data-theme="dark"]:has(link[data-skin="Abyss"]), html[data-theme="dark"]:has(link[data-skin="Abyss"]) *):has(.page:not(.hide) #je-native-tab-panel-recommendations.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-recommendations {
+    color: #121212 !important;
+    background-color: rgb(var(--abyss-accent)) !important;
+}
+/* Better Jellyfin UI: the glass pill (::after) of a selected tab; its icons use ::before for it */
+:where(html:has(link[data-skin="Better Jellyfin UI"]), html:has(link[data-skin="Better Jellyfin UI"]) *).MuiAppBar-root .MuiToolbar-root [aria-current="page"]::after {
+    background: #ffffff1c !important;
+    opacity: 1 !important;
+    box-shadow: 3px 2px 2px -3px rgba(255, 255, 255, .21) inset, -2px -2px 2px -3px rgba(255, 255, 255, .87) inset, 0 0 15px rgba(0, 0, 0, .16) !important;
+}
+:where(html:has(link[data-skin="Better Jellyfin UI"]), html:has(link[data-skin="Better Jellyfin UI"]) *):has(.page:not(.hide) #je-native-tab-panel-calendar.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-calendar::before,
+:where(html:has(link[data-skin="Better Jellyfin UI"]), html:has(link[data-skin="Better Jellyfin UI"]) *):has(.page:not(.hide) #je-native-tab-panel-requests.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-requests::before,
+:where(html:has(link[data-skin="Better Jellyfin UI"]), html:has(link[data-skin="Better Jellyfin UI"]) *):has(.page:not(.hide) #je-native-tab-panel-recommendations.is-active) .MuiAppBar-root .MuiToolbar-root #je-native-tab-link-recommendations::before {
+    opacity: 1 !important;
+}
+/* Zombie draws no open tab at all (not even for Favorites or libraries), so nothing is added for it */
 /* @end-always-on */
 /* KefinTweaks desktop menu button (hamburgerMenu): KefinTweaks makes it position: fixed, so it takes no room and sits on the server name. Put it back in the row. */
 :where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root > button[data-kefin-desktop-hamburger] {
