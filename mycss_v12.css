@@ -779,13 +779,13 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
         height: 2.75rem;
         margin: 0 .4rem 0 .1rem;
         /* The logo file has empty space around the artwork, so it is enlarged and centred in its box to fill the bar */
-        background: url("/logoswap/image?v=1776961687346") center / auto 230% no-repeat;
+        background: url("/logoswap/image?v=1776961687346") center / auto 190% no-repeat;
         pointer-events: none;
     }
     /* Phones have less room: a slightly smaller logo */
     @media (max-width: 480px) {
         html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
-            width: 4.4rem;
+            width: 3.9rem;
             height: 2.5rem;
             margin-right: .1rem;
         }
