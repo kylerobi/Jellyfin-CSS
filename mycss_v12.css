@@ -765,15 +765,15 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
 }
 /* Below the width where Jellyfin folds the logo and tabs into the side menu, the logo stays in the bar, beside the menu button */
 @media (max-width: 899.95px) {
-    html.layout-desktop:not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > :first-child:is(button) {
+    html.layout-desktop:not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > button.MuiIconButton-root {
         order: -1;
     }
     html.layout-desktop:not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
         content: "";
         order: 0;
         flex: 0 0 auto;
-        width: 2.4rem;
-        height: 1.5rem;
+        width: 5rem;
+        height: 2rem;
         margin: 0 .5rem 0 .15rem;
         background: url("/logoswap/image?v=1776961687346") left center / contain no-repeat;
         pointer-events: none;
