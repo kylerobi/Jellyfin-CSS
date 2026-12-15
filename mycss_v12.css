@@ -753,6 +753,16 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiBox-root, .MuiStack-root, .customTabsIconGroup) > :not(button, a, [role="button"], .MuiBox-root, .MuiStack-root, .MuiAvatar-root, .MuiBadge-root) {
     display: contents !important;
 }
+/* A little more room between the icons on the right (the tabs on the left and phones keep the tight spacing) */
+@media (min-width: 481px) {
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root > :not(.MuiStack-root),
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root > :not(.MuiStack-root) :is(.MuiBox-root, .customTabsIconGroup) {
+        gap: .45rem;
+    }
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root .customTabsPinnedRight + .customTabsPinnedRight {
+        margin-left: .3rem !important;
+    }
+}
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiIconButton-root, .headerButton, .paper-icon-button-light) {
     width: 2.5rem !important;
     height: 2.5rem !important;
