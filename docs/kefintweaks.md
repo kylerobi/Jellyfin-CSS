@@ -4,7 +4,7 @@
 
 ## Skins
 
-KefinTweaks marks every skin stylesheet it loads with `data-kefin-skin`. The CSS checks for that:
+KefinTweaks marks every skin stylesheet it loads with `data-kefin-skin`. A small helper script ([`kefin-skin-flag.js`](../kefin-skin-flag.js), see below) copies that into an attribute on `<html>`, and the CSS checks for it:
 
 | KefinTweaks skin | Result |
 |---|---|
@@ -15,9 +15,30 @@ How it works, for anyone editing the file:
 
 - Blocks between `/* @always-on */` and `/* @end-always-on */` apply with every skin. Keep them colour-neutral.
 - Every other selector starts with
-  `:where(html:not(:has([data-kefin-skin])), html:not(:has([data-kefin-skin])) *)`
+  `:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)`
   so it only applies with "Jellyfin Default". `:where()` adds no specificity, so the rules behave exactly as they did before the prefix.
 - A new rule added **without** that prefix applies with every skin too, and may fight the skin's layout.
+
+## Helper script (faster home screen)
+
+`mycss_v12.css` relies on a small script, [`kefin-skin-flag.js`](../kefin-skin-flag.js), that sets attributes on `<html>`:
+
+| Attribute | Meaning |
+|---|---|
+| `data-kt-skinned` | a KefinTweaks skin is active |
+| `data-kt-skins` | the names of the loaded skins, e.g. `\|NetFin\|` |
+| `data-kt-je-tab` | the open Jellyfin Enhanced tab (`calendar`, `requests` or `recommendations`) |
+
+Checking for a skin with `html:has(...)` in CSS makes the browser re-check the whole page each time the page changes. KefinTweaks and other add-ons change it constantly while the home screen loads, so the page could freeze for many seconds. Reading a plain attribute instead is cheap, and the home screen loads much faster.
+
+Install it with the [JavaScript Injector](https://github.com/n00bcodr/Jellyfin-JavaScript-Injector) plugin:
+
+1. Dashboard → Plugins → JavaScript Injector → add a new script and paste the contents of `kefin-skin-flag.js`.
+2. Turn the script **on**.
+3. Leave **Requires authentication** off, so the attribute is set on the sign-in page too.
+4. Leave **Module** off.
+
+Without the script the theme still loads, but it also applies on top of KefinTweaks skins.
 
 ## Jellyfin themes (Settings → Display → Theme)
 

@@ -6,6 +6,8 @@ Just some CSS mods I use and others I found on reddit
   - Green (`#096b48`) pill buttons with shading and a press effect, a frosted side menu and rounded cards.
   - KefinTweaks aware: the full theme applies with the "Jellyfin Default" skin. With any other KefinTweaks skin, the skin controls layout and colours and only the button shading is added.
   - Follows Jellyfin's theme setting (Settings → Display → Theme): Dark uses the green, other themes use their own colours.
+  - Needs the helper script `kefin-skin-flag.js` (JavaScript Injector plugin) so the theme can tell whether a KefinTweaks skin is active without slow page-wide CSS checks. This makes the home screen load much faster. See [KefinTweaks](docs/kefintweaks.md#helper-script-faster-home-screen).
+- `kefin-skin-flag.js`: the helper script. Add it in JavaScript Injector, enabled, without requiring authentication, not as a module.
 - `mycss_v10.11.css`: older version for Jellyfin 10.11.
 
 ## Plugin docs
