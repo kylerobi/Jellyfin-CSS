@@ -768,12 +768,15 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
     html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > button.MuiIconButton-root {
         order: -1;
     }
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+        min-height: 3.2rem;
+    }
     html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
         content: "";
         order: 0;
         flex: 0 0 auto;
-        width: 6.5rem;
-        height: 2.4rem;
+        width: 8rem;
+        height: 2.75rem;
         margin: 0 .5rem 0 .15rem;
         background: url("/logoswap/image?v=1776961687346") left center / contain no-repeat;
         pointer-events: none;
@@ -781,9 +784,13 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
     /* Phones have less room: a slightly smaller logo */
     @media (max-width: 480px) {
         html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
-            width: 4rem;
-            height: 1.9rem;
-            margin-right: .25rem;
+            width: 5.5rem;
+            height: 2.5rem;
+            margin-right: .2rem;
+        }
+        /* A roomier bar on phones, so the logo and icons have more height */
+        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+            min-height: 3.4rem;
         }
     }
 }
