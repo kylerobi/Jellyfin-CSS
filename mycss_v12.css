@@ -765,18 +765,26 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
 }
 /* Below the width where Jellyfin folds the logo and tabs into the side menu, the logo stays in the bar, beside the menu button */
 @media (max-width: 899.95px) {
-    html.layout-desktop:not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > button.MuiIconButton-root {
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > button.MuiIconButton-root {
         order: -1;
     }
-    html.layout-desktop:not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
         content: "";
         order: 0;
         flex: 0 0 auto;
-        width: 5rem;
-        height: 2rem;
+        width: 6.5rem;
+        height: 2.4rem;
         margin: 0 .5rem 0 .15rem;
         background: url("/logoswap/image?v=1776961687346") left center / contain no-repeat;
         pointer-events: none;
+    }
+    /* Phones have less room: a slightly smaller logo */
+    @media (max-width: 480px) {
+        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
+            width: 4rem;
+            height: 1.9rem;
+            margin-right: .25rem;
+        }
     }
 }
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiIconButton-root, .headerButton, .paper-icon-button-light) {
