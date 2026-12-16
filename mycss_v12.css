@@ -769,6 +769,10 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
     padding-bottom: .9rem !important;
     margin-bottom: .3rem;
 }
+/* Centre the logo and name across the menu width */
+.MuiDrawer-root a[href="#/"] { justify-content: center !important; align-items: center !important; text-align: center; }
+.MuiDrawer-root a[href="#/"] .MuiListItemText-root { flex: 0 1 auto !important; text-align: center; margin: 0 !important; }
+.MuiDrawer-root a[href="#/"] .MuiListItemIcon-root { justify-content: center; }
 .MuiDrawer-root a[href="#/"] .MuiListItemIcon-root {
     min-width: 0 !important;
     margin-right: .9rem;
