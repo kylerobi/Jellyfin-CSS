@@ -753,6 +753,167 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiBox-root, .MuiStack-root, .customTabsIconGroup) > :not(button, a, [role="button"], .MuiBox-root, .MuiStack-root, .MuiAvatar-root, .MuiBadge-root) {
     display: contents !important;
 }
+/* A little more room between the icons on the right (the tabs on the left and phones keep the tight spacing) */
+@media (min-width: 481px) {
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root > :not(.MuiStack-root),
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root > :not(.MuiStack-root) :is(.MuiBox-root, .customTabsIconGroup) {
+        gap: .45rem;
+    }
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root .customTabsPinnedRight + .customTabsPinnedRight {
+        margin-left: .3rem !important;
+    }
+}
+/* Side menu header: a larger server name and logo */
+.MuiDrawer-root a[href="#/"] {
+    padding-top: .9rem !important;
+    padding-bottom: .9rem !important;
+    margin-bottom: .3rem;
+}
+/* Centre the logo and name across the menu width */
+.MuiDrawer-root a[href="#/"] { justify-content: center !important; align-items: center !important; text-align: center; }
+.MuiDrawer-root a[href="#/"] .MuiListItemText-root { display: none !important; }
+/* The logo fills the menu header: a clipped full-width box with the image scaled up (the logo file has empty space around the artwork), centred */
+.MuiDrawer-root a[href="#/"] .MuiListItemIcon-root {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+    min-width: 0 !important;
+    width: 100%;
+    height: 4.25rem;
+    margin: 0 !important;
+    overflow: hidden;
+}
+.MuiDrawer-root a[href="#/"] .MuiListItemIcon-root img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 210% !important;
+    width: auto !important;
+    max-height: none !important;
+    max-width: none !important;
+}
+.MuiDrawer-root a[href="#/"] .MuiListItemText-primary {
+    /* Condensed capitals, like the logo's lettering (fonts the device already has; nothing is downloaded) */
+    font-family: "Avenir Next Condensed", "DIN Condensed", Bahnschrift, "Arial Narrow", "Roboto Condensed", sans-serif-condensed, "Helvetica Neue", sans-serif !important;
+    font-stretch: condensed;
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    line-height: 1.15 !important;
+}
+/* The server version under the server name in the side menu is shown to administrators only (the Custom Tabs plugin sets data-ct-admin on <html> for administrators; without that plugin the version is hidden for everyone) */
+html:not([data-ct-admin]) .MuiDrawer-root a[href="#/"] .MuiListItemText-secondary {
+    display: none !important;
+}
+/* Plugin names shown to non-admin users
+   The Jellyfin Enhanced and KefinTweaks entries in the user menu, the side menu and the user settings page show shorter names ("Extras" and "Tweaks"). Administrators keep the original names (the Custom Tabs plugin sets data-ct-admin on <html> for administrators).
+   The original text is shrunk to nothing and the new word is drawn after it. Only visible text is changed; tooltips and screen-reader labels keep the original names. */
+/* User (avatar) menu entry */
+html:not([data-ct-admin]) #jellyfinEnhancedUserMenuLink .MuiListItemText-primary {
+    font-size: 0 !important;
+}
+html:not([data-ct-admin]) #jellyfinEnhancedUserMenuLink .MuiListItemText-primary::after {
+    content: "Extras";
+    font-size: 1rem;
+    line-height: 1.5;
+}
+/* Side menu: the group heading and its entry, in Jellyfin's drawer and in the KefinTweaks desktop drawer */
+html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeader {
+    font-size: 0 !important;
+}
+html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeader::after {
+    content: "Extras";
+    font-size: 1rem;
+}
+/* Only the Extras entry itself is renamed; the other entries in this group (Calendar, Bookmarks and so on) keep their names. The original word is hidden and the new one is drawn over the same spot, in the same font. */
+html:not([data-ct-admin]) .MuiDrawer-root #jellyfinEnhancedSettingsLink .navMenuOptionText {
+    position: relative;
+    visibility: hidden !important;
+}
+html:not([data-ct-admin]) .MuiDrawer-root #jellyfinEnhancedSettingsLink .navMenuOptionText::after {
+    content: "Extras";
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+}
+/* User settings page entry ("... - User Settings") */
+html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText {
+    font-size: 0 !important;
+}
+html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText::after {
+    content: "Extras - User Settings";
+    font-size: 1rem;
+}
+/* Title of the Extras panel */
+html:not([data-ct-admin]) #jePanelTitle {
+    font-size: 0 !important;
+}
+html:not([data-ct-admin]) #jePanelTitle::after {
+    content: "Extras";
+    font-size: 20px;
+}
+/* Wide windows, with or without a KefinTweaks skin (only the logo link is touched): only the logo, no server name beside it, and larger (the logo file has empty space around the artwork, so it is enlarged inside a clipped box) */
+.MuiAppBar-root .MuiToolbar-root a.MuiButton-root[href="#/"] {
+    font-size: 0 !important;
+    min-width: 0 !important;
+    padding: 0 .3rem !important;
+}
+.MuiAppBar-root .MuiToolbar-root a.MuiButton-root[href="#/"] > .MuiButton-startIcon {
+    position: relative;
+    display: block;
+    width: 3.6rem;
+    height: 2.75rem;
+    margin: 0 !important;
+    overflow: hidden;
+}
+.MuiAppBar-root .MuiToolbar-root a.MuiButton-root[href="#/"] > .MuiButton-startIcon > img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 140% !important;
+    width: auto !important;
+    max-height: none !important;
+    max-width: none !important;
+}
+/* Below the width where Jellyfin folds the logo and tabs into the side menu, the logo stays in the bar, beside the menu button */
+@media (max-width: 899.95px) {
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > button.MuiIconButton-root {
+        order: -1;
+    }
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+        min-height: 3.2rem;
+    }
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
+        content: "";
+        order: 0;
+        flex: 0 0 auto;
+        width: 3.6rem;
+        height: 2.75rem;
+        margin: 0 .4rem 0 .4rem;
+        /* The logo file has empty space around the artwork, so it is enlarged and centred in its box to fill the bar */
+        background: url("/logoswap/image?v=1776961687346") center / auto 118% no-repeat;
+        pointer-events: none;
+    }
+    /* Phones have less room: a slightly smaller logo */
+    @media (max-width: 480px) {
+        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
+            width: 3.9rem;
+            height: 2.5rem;
+            background-size: auto 190%;
+            margin-right: .1rem;
+            margin-left: .8rem;
+        }
+        /* A roomier bar on phones, so the logo and icons have more height */
+        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+            min-height: 3.4rem;
+        }
+    }
+}
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is(.MuiIconButton-root, .headerButton, .paper-icon-button-light) {
     width: 2.5rem !important;
     height: 2.5rem !important;
