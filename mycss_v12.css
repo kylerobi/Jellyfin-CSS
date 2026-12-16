@@ -807,6 +807,47 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
 html:not([data-ct-admin]) .MuiDrawer-root a[href="#/"] .MuiListItemText-secondary {
     display: none !important;
 }
+/* Plugin names shown to non-admin users
+   The Jellyfin Enhanced and KefinTweaks entries in the user menu, the side menu and the user settings page show shorter names ("Extras" and "Tweaks"). Administrators keep the original names (the Custom Tabs plugin sets data-ct-admin on <html> for administrators).
+   The original text is shrunk to nothing and the new word is drawn after it. Only visible text is changed; tooltips and screen-reader labels keep the original names. */
+/* User (avatar) menu entry */
+html:not([data-ct-admin]) #jellyfinEnhancedUserMenuLink .MuiListItemText-primary {
+    font-size: 0 !important;
+}
+html:not([data-ct-admin]) #jellyfinEnhancedUserMenuLink .MuiListItemText-primary::after {
+    content: "Extras";
+    font-size: 1rem;
+    line-height: 1.5;
+}
+/* Side menu: the group heading and its entry, in Jellyfin's drawer and in the KefinTweaks desktop drawer */
+html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeader,
+html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .navMenuOptionText {
+    font-size: 0 !important;
+}
+html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeader::after {
+    content: "Extras";
+    font-size: 1rem;
+}
+html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .navMenuOptionText::after {
+    content: "Extras";
+    font-size: 1rem;
+}
+/* User settings page entry ("... - User Settings") */
+html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText {
+    font-size: 0 !important;
+}
+html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText::after {
+    content: "Extras - User Settings";
+    font-size: 1rem;
+}
+/* Title of the Extras panel */
+html:not([data-ct-admin]) #jePanelTitle {
+    font-size: 0 !important;
+}
+html:not([data-ct-admin]) #jePanelTitle::after {
+    content: "Extras";
+    font-size: 20px;
+}
 /* Wide windows, with or without a KefinTweaks skin (only the logo link is touched): only the logo, no server name beside it, and larger (the logo file has empty space around the artwork, so it is enlarged inside a clipped box) */
 .MuiAppBar-root .MuiToolbar-root a.MuiButton-root[href="#/"] {
     font-size: 0 !important;
