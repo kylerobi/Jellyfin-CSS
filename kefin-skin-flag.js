@@ -2,6 +2,7 @@
 //   data-kt-skinned   a KefinTweaks skin is active
 //   data-kt-skins     names of the loaded skins, e.g. "|NetFin|"
 //   data-kt-je-tab    the open Jellyfin Enhanced tab (calendar, requests, recommendations)
+//   data-kt-admin     the signed-in user is an administrator
 (function () {
   'use strict';
   if (window.__ktSkinFlag) return;
@@ -32,13 +33,40 @@
     set('data-kt-je-tab', open.length ? open.join(' ') : null);
   }
 
+  // Asked once per signed-in user, and again only when the user changes
+  let adminFor = null;
+  function updateAdmin() {
+    let id = null;
+    try {
+      id = window.ApiClient && window.ApiClient.getCurrentUserId ? window.ApiClient.getCurrentUserId() : null;
+    } catch (e) {
+      id = null;
+    }
+    if (!id) {
+      set('data-kt-admin', null);
+      adminFor = null;
+      return;
+    }
+    if (id === adminFor) return;
+    adminFor = id;
+    window.ApiClient.getCurrentUser().then((user) => {
+      if (adminFor === id) set('data-kt-admin', user && user.Policy && user.Policy.IsAdministrator ? '' : null);
+    }).catch(() => {
+      adminFor = null;
+    });
+  }
+
   function start() {
     updateSkin();
     updateTab();
+    updateAdmin();
     new MutationObserver(updateSkin).observe(document.head, {
       childList: true, subtree: true, attributes: true, attributeFilter: ['data-kefin-skin', 'data-skin'],
     });
-    new MutationObserver(updateTab).observe(document.body, {
+    new MutationObserver(() => {
+      updateTab();
+      updateAdmin();
+    }).observe(document.body, {
       childList: true, subtree: true, attributes: true, attributeFilter: ['class'],
     });
   }
