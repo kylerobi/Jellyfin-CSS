@@ -763,8 +763,8 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
         margin-left: .3rem !important;
     }
 }
-/* The server version under the server name in the side menu is shown to administrators only (data-kt-admin is set by kefin-skin-flag.js) */
-html:not([data-kt-admin]) .MuiDrawer-root a[href="#/"] .MuiListItemText-secondary {
+/* The server version under the server name in the side menu is shown to administrators only (the Custom Tabs plugin sets data-ct-admin on <html> for administrators; without that plugin the version is hidden for everyone) */
+html:not([data-ct-admin]) .MuiDrawer-root a[href="#/"] .MuiListItemText-secondary {
     display: none !important;
 }
 /* Wide windows, with or without a KefinTweaks skin (only the logo link is touched): only the logo, no server name beside it, and larger (the logo file has empty space around the artwork, so it is enlarged inside a clipped box) */

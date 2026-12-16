@@ -28,7 +28,6 @@ How it works, for anyone editing the file:
 | `data-kt-skinned` | a KefinTweaks skin is active |
 | `data-kt-skins` | the names of the loaded skins, e.g. `\|NetFin\|` |
 | `data-kt-je-tab` | the open Jellyfin Enhanced tab (`calendar`, `requests` or `recommendations`) |
-| `data-kt-admin` | the signed-in user is an administrator (used to show the server version in the side menu only to administrators) |
 
 Checking for a skin with `html:has(...)` in CSS makes the browser re-check the whole page each time the page changes. KefinTweaks and other add-ons change it constantly while the home screen loads, so the page could freeze for many seconds. Reading a plain attribute instead is cheap, and the home screen loads much faster.
 
