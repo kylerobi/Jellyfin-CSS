@@ -21,3 +21,9 @@ A made-up Jellyfin library (16 movies, 4 shows, cast, library covers and watch h
 4. `JF_TOKEN=<API key> JF_USER=<user> JF_PASS=<password> node screenshots.js`. The images go to `./shots/`; copy them up one folder.
 
 `JF` sets the server address (default `http://localhost:8096`) and `CSS` the stylesheet to apply (default `../../mycss_v12.css`).
+
+## Notes on the README screenshots
+
+- The server logo is swapped for a plain "DEMO" placeholder at screenshot time (the header and side menu are drawn around the server logo), and the pages are shown as an administrator.
+- The "KefinTweaks" set uses the NetFin skin (`kefinTweaks_selectedSkin` = `NetFin` in the browser's local storage) with `kefin-skin-flag.js` added in JavaScript Injector. The "no skin" set uses KefinTweaks' "Jellyfin Default".
+- Any browser automation works for the shots; `screenshots.js` above uses Playwright.
