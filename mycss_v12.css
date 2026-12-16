@@ -763,6 +763,27 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
         margin-left: .3rem !important;
     }
 }
+/* Side menu header: a larger server name and logo */
+.MuiDrawer-root a[href="#/"] {
+    padding-top: .9rem !important;
+    padding-bottom: .9rem !important;
+    margin-bottom: .3rem;
+}
+.MuiDrawer-root a[href="#/"] .MuiListItemIcon-root {
+    min-width: 0 !important;
+    margin-right: .9rem;
+}
+.MuiDrawer-root a[href="#/"] .MuiListItemIcon-root img {
+    width: auto !important;
+    height: 2.1rem !important;
+    max-width: 4.5rem;
+}
+.MuiDrawer-root a[href="#/"] .MuiListItemText-primary {
+    font-size: 1.55rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .01em;
+    line-height: 1.15 !important;
+}
 /* The server version under the server name in the side menu is shown to administrators only (the Custom Tabs plugin sets data-ct-admin on <html> for administrators; without that plugin the version is hidden for everyone) */
 html:not([data-ct-admin]) .MuiDrawer-root a[href="#/"] .MuiListItemText-secondary {
     display: none !important;
