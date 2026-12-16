@@ -21,15 +21,21 @@ How `mycss_v12.css` works with other plugins:
 
 Here's some photos of my setup:
 
-Screenshots of `mycss_v12.css` with Jellyfin's Dark theme and no KefinTweaks skin. The library is a made-up demo; see [screenshots/demo-library](screenshots/demo-library) to rebuild it.
+Screenshots of `mycss_v12.css` with Jellyfin's Dark theme, once without KefinTweaks and once with KefinTweaks and its NetFin skin (KefinTweaks' Watchlist, hamburger menu and Jellyfin Enhanced switched on, as in my setup). The library is a made-up demo; see [screenshots/demo-library](screenshots/demo-library) to rebuild it. The server logo in these shots is a placeholder "DEMO" logo, and the account is an administrator.
+
+## Without KefinTweaks
 
 **Sign-in page** (the background slowly pans across the server's splash screen)
 
 <img width="720" alt="Sign-in page over the library splash screen, with raised green buttons" src="screenshots/1-sign-in.png" />
 
-**Home**
+**Home** (the header has the menu button, the logo, the tabs and the icons on the right)
 
-<img width="720" alt="Home page with library covers, Continue Watching and Next Up" src="screenshots/2-home.png" />
+<img width="720" alt="Home page with the pill header, library covers, Continue Watching and Next Up" src="screenshots/2-home.png" />
+
+**Side menu** (only the logo at the top, then the menu entries)
+
+<img width="540" alt="Side menu open, with the logo at the top and the Home entry highlighted" src="screenshots/7-side-menu.png" />
 
 **Movie details**
 
@@ -44,3 +50,27 @@ Screenshots of `mycss_v12.css` with Jellyfin's Dark theme and no KefinTweaks ski
 **Phone: movie details and side menu**
 
 <img width="300" alt="Movie details on a phone" src="screenshots/4-details-phone.png" /> <img width="300" alt="Side menu open on a phone" src="screenshots/5-menu-phone.png" />
+
+## With the KefinTweaks NetFin skin
+
+With a KefinTweaks skin the skin controls the layout and colours; only the button shading, the header logo and the side menu changes from `mycss_v12.css` are added.
+
+**Home**
+
+<img width="720" alt="Home page with the NetFin skin" src="screenshots/kefintweaks-2-home.png" />
+
+**Movie details**
+
+<img width="720" alt="Movie details page with the NetFin skin" src="screenshots/kefintweaks-3-details.png" />
+
+**Show details**
+
+<img width="720" alt="Show details page with the NetFin skin" src="screenshots/kefintweaks-6-series.png" />
+
+**Side menu**
+
+<img width="540" alt="Side menu open with the NetFin skin" src="screenshots/kefintweaks-7-side-menu.png" />
+
+**Phone: side menu**
+
+<img width="300" alt="Side menu open on a phone with the NetFin skin" src="screenshots/kefintweaks-5-menu-phone.png" />
