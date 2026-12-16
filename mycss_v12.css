@@ -820,17 +820,25 @@ html:not([data-ct-admin]) #jellyfinEnhancedUserMenuLink .MuiListItemText-primary
     line-height: 1.5;
 }
 /* Side menu: the group heading and its entry, in Jellyfin's drawer and in the KefinTweaks desktop drawer */
-html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeader,
-html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .navMenuOptionText {
+html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeader {
     font-size: 0 !important;
 }
 html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeader::after {
     content: "Extras";
     font-size: 1rem;
 }
-html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .navMenuOptionText::after {
+/* Only the Extras entry itself is renamed; the other entries in this group (Calendar, Bookmarks and so on) keep their names. The original word is hidden and the new one is drawn over the same spot, in the same font. */
+html:not([data-ct-admin]) .MuiDrawer-root #jellyfinEnhancedSettingsLink .navMenuOptionText {
+    position: relative;
+    visibility: hidden !important;
+}
+html:not([data-ct-admin]) .MuiDrawer-root #jellyfinEnhancedSettingsLink .navMenuOptionText::after {
     content: "Extras";
-    font-size: 1rem;
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
 }
 /* User settings page entry ("... - User Settings") */
 html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText {
