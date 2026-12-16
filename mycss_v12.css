@@ -763,6 +763,30 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
         margin-left: .3rem !important;
     }
 }
+/* Wide windows: only the logo, no server name beside it, and larger (the logo file has empty space around the artwork, so it is enlarged inside a clipped box) */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > .MuiStack-root > a.MuiButton-root[href="#/"] {
+    font-size: 0 !important;
+    min-width: 0 !important;
+    padding: 0 .3rem !important;
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > .MuiStack-root > a.MuiButton-root[href="#/"] > .MuiButton-startIcon {
+    position: relative;
+    display: block;
+    width: 3.6rem;
+    height: 2.75rem;
+    margin: 0 !important;
+    overflow: hidden;
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > .MuiStack-root > a.MuiButton-root[href="#/"] > .MuiButton-startIcon > img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 140% !important;
+    width: auto !important;
+    max-height: none !important;
+    max-width: none !important;
+}
 /* Below the width where Jellyfin folds the logo and tabs into the side menu, the logo stays in the bar, beside the menu button */
 @media (max-width: 899.95px) {
     html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > button.MuiIconButton-root {
