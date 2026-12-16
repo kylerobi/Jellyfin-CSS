@@ -21,9 +21,9 @@ How `mycss_v12.css` works with other plugins:
 
 Here's some photos of my setup:
 
-Screenshots of `mycss_v12.css` with Jellyfin's Dark theme, once with no KefinTweaks skin and once with the NetFin skin (KefinTweaks' Watchlist, hamburger menu and Jellyfin Enhanced switched on, as in my setup). The library is a made-up demo; see [screenshots/demo-library](screenshots/demo-library) to rebuild it. The server logo in these shots is a placeholder "DEMO" logo, and the account is an administrator.
+Screenshots of `mycss_v12.css` with Jellyfin's Dark theme, once without KefinTweaks and once with KefinTweaks and its NetFin skin (KefinTweaks' Watchlist, hamburger menu and Jellyfin Enhanced switched on, as in my setup). The library is a made-up demo; see [screenshots/demo-library](screenshots/demo-library) to rebuild it. The server logo in these shots is a placeholder "DEMO" logo, and the account is an administrator.
 
-## No KefinTweaks skin
+## Without KefinTweaks
 
 **Sign-in page** (the background slowly pans across the server's splash screen)
 
