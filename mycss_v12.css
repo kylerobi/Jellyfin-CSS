@@ -779,9 +779,13 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
     max-width: 4.5rem;
 }
 .MuiDrawer-root a[href="#/"] .MuiListItemText-primary {
-    font-size: 1.55rem !important;
+    /* Condensed capitals, like the logo's lettering (fonts the device already has; nothing is downloaded) */
+    font-family: "Avenir Next Condensed", "DIN Condensed", Bahnschrift, "Arial Narrow", "Roboto Condensed", sans-serif-condensed, "Helvetica Neue", sans-serif !important;
+    font-stretch: condensed;
+    font-size: 1.5rem !important;
     font-weight: 700 !important;
-    letter-spacing: .01em;
+    letter-spacing: .08em;
+    text-transform: uppercase;
     line-height: 1.15 !important;
 }
 /* The server version under the server name in the side menu is shown to administrators only (the Custom Tabs plugin sets data-ct-admin on <html> for administrators; without that plugin the version is hidden for everyone) */
