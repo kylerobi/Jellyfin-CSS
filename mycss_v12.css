@@ -1478,6 +1478,46 @@ div:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#loginPage 
 }
 /**********/
 
+/* Scrollable menus (user menu, context menus): visible scrollbar + scroll hint.
+   The scrolling box is .MuiMenu-paper; the menu colour used to sit on the list inside it, so the
+   green thumb was drawn on the same green and could not be seen. The colour now sits on the
+   scrolling box, with a light thumb on a dark track. Phones (iOS Safari, many Android browsers)
+   draw their own overlay scrollbar that CSS cannot style and that fades out, so the dark
+   fades at the top and bottom edge, which show only while there is more to scroll to, work there too.
+   No-skin prefix: with a KefinTweaks skin the skin's own menu styling is used. */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .6) rgba(0, 0, 0, .25);
+    overscroll-behavior: contain;
+    border-radius: var(--theme-roundness);
+    backdrop-filter: blur(var(--theme-blur));
+    -webkit-backdrop-filter: blur(var(--theme-blur));
+    background:
+        linear-gradient(var(--theme-menu-background-colour) 30%, transparent) top / 100% 28px no-repeat local,
+        linear-gradient(transparent, var(--theme-menu-background-colour) 70%) bottom / 100% 28px no-repeat local,
+        radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, .5), transparent) top / 100% 14px no-repeat scroll,
+        radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, .5), transparent) bottom / 100% 14px no-repeat scroll,
+        linear-gradient(var(--theme-menu-background-colour), var(--theme-menu-background-colour)) !important;
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper > .MuiMenu-list {
+    background: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none;
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper::-webkit-scrollbar {
+    width: 8px;
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, .25);
+    border-radius: 8px;
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .6);
+    border-radius: 8px;
+}
+/**********/
+
 /*Partially transparent side bar with color
 div.mainDrawer {background-color: rgba(9, 107, 73, 0.855) !important;}
 */
