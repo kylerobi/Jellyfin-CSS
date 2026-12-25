@@ -39,3 +39,7 @@ body:has(#slides-container) .homeSectionsContainer {
 ```
 
 The banner's own gear menu has more options (Motion effects, Sync page backdrop, Layout, trailers).
+
+## Scrollbar in long menus
+
+Long menus (the user menu behind the avatar, context menus) scroll inside their panel. The panel now has a light scrollbar thumb on a dark track, so it stands out on the green menu colour. Phones draw their own thin scrollbar that appears only while scrolling and can't be styled (iOS Safari ignores `scrollbar-color` and `::-webkit-scrollbar` for it), so the panel also gets a soft dark shade at the top or bottom edge while there is more to scroll to. The rules are under "Scrollable menus" in `mycss_v12.css` and, like the rest of the theme, only apply when no KefinTweaks skin is chosen.
