@@ -960,8 +960,8 @@ html:not([data-ct-admin]) #jePanelTitle::after {
     max-width: 1.6rem;
     object-fit: contain;
 }
-/* The page that is open is shown in the theme colour */
-:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is([aria-current="page"], .Mui-selected, .MuiButton-root.active) {
+/* The page that is open is shown in the theme colour (Jellyfin disables the search button on the search page, so that is what marks it) */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is([aria-current="page"], .Mui-selected, .MuiButton-root.active, .MuiIconButton-root.Mui-disabled[href*="search" i]) {
     opacity: 1 !important;
     color: #fff !important;
     background: var(--theme-base-colour) !important;
