@@ -882,13 +882,13 @@ html:not([data-ct-admin]) #jePanelTitle::after {
 }
 /* Below the width where Jellyfin folds the logo and tabs into the side menu, the logo stays in the bar, beside the menu button */
 @media (max-width: 899.95px) {
-    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > button.MuiIconButton-root {
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root)) > button.MuiIconButton-root {
         order: -1;
     }
-    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root)) {
         min-height: 3.2rem;
     }
-    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root))::before {
         content: "";
         order: 0;
         flex: 0 0 auto;
@@ -899,9 +899,13 @@ html:not([data-ct-admin]) #jePanelTitle::after {
         background: url("/logoswap/image?v=1776961687346") center / auto 118% no-repeat;
         pointer-events: none;
     }
+    /* Library pages have a second row (title, shuffle, filter, sort) with no logo: a little room on its left edge */
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root ~ .MuiToolbar-root {
+        padding-left: .75rem !important;
+    }
     /* Phones have less room: a slightly smaller logo */
     @media (max-width: 480px) {
-        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
+        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root))::before {
             width: 3.9rem;
             height: 2.5rem;
             background-size: auto 190%;
@@ -909,7 +913,7 @@ html:not([data-ct-admin]) #jePanelTitle::after {
             margin-left: .8rem;
         }
         /* A roomier bar on phones, so the logo and icons have more height */
-        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root)) {
             min-height: 3.4rem;
         }
     }
