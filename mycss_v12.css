@@ -1519,14 +1519,14 @@ div:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#loginPage 
 }
 /**********/
 
-/* Scrollable menus (user menu, context menus): visible scrollbar + scroll hint.
-   The scrolling box is .MuiMenu-paper; the menu colour used to sit on the list inside it, so the
+/* Scrollable menus (user menu, context menus, and the filter, sort and view menus on library pages): visible scrollbar + scroll hint.
+   The scrolling box is .MuiPopover-paper (menus and the library pages' pop-ups both have it); the menu colour used to sit on the list inside it, so the
    green thumb was drawn on the same green and could not be seen. The colour now sits on the
    scrolling box, with a light thumb on a dark track. Phones (iOS Safari, many Android browsers)
    draw their own overlay scrollbar that CSS cannot style and that fades out, so the dark
    fades at the top and bottom edge, which show only while there is more to scroll to, work there too.
    No-skin prefix: with a KefinTweaks skin the skin's own menu styling is used. */
-:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper {
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, .6) rgba(0, 0, 0, .25);
     overscroll-behavior: contain;
@@ -1548,24 +1548,43 @@ div:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#loginPage 
     box-shadow: none;
 }
 /* White text, so the entries stay readable on the lighter corner */
-html[data-theme="dark"]:where(html:not([data-kt-skinned])) .MuiMenu-paper .MuiMenuItem-root {
+html[data-theme="dark"]:where(html:not([data-kt-skinned])) .MuiPopover-paper .MuiMenuItem-root {
     color: #fff;
 }
 /* The entries let the menu's own colour through */
-:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper .MuiMenuItem-root:not(.Mui-selected) {
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper .MuiMenuItem-root:not(.Mui-selected) {
     background: transparent;
 }
-:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper .MuiMenuItem-root:not(.Mui-selected):is(:hover, .Mui-focusVisible) {
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper .MuiMenuItem-root:not(.Mui-selected):is(:hover, .Mui-focusVisible) {
     background: rgba(255, 255, 255, .14);
 }
-:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper::-webkit-scrollbar {
+/* Section titles in the filter menu (Years, Studios...) work like the entries. The line under an
+   open one shows where its list starts. */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper .MuiAccordionSummary-root {
+    background: transparent;
+    border-radius: 0;
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper .MuiAccordionSummary-root:is(:hover, .Mui-focusVisible) {
+    background: rgba(255, 255, 255, .14);
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper .MuiAccordionSummary-root.Mui-expanded {
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .25);
+}
+/* Ticked boxes and switches in the text colour: Jellyfin's blue can't be seen on the menu in some themes */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper :is(.MuiCheckbox-root, .MuiSwitch-switchBase).Mui-checked {
+    color: inherit;
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+    background-color: currentColor;
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper::-webkit-scrollbar {
     width: 8px;
 }
-:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper::-webkit-scrollbar-track {
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper::-webkit-scrollbar-track {
     background: rgba(0, 0, 0, .25);
     border-radius: 8px;
 }
-:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper::-webkit-scrollbar-thumb {
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiPopover-paper::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, .6);
     border-radius: 8px;
 }
