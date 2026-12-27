@@ -826,6 +826,7 @@ html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeade
 html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeader::after {
     content: "Extras";
     font-size: 1rem;
+    line-height: 1.5;
 }
 /* Only the Extras entry itself is renamed; the other entries in this group (Calendar, Bookmarks and so on) keep their names. The original word is hidden and the new one is drawn over the same spot, in the same font. */
 html:not([data-ct-admin]) .MuiDrawer-root #jellyfinEnhancedSettingsLink .navMenuOptionText {
@@ -878,6 +879,7 @@ html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText {
 html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText::after {
     content: "Extras - User Settings";
     font-size: 1rem;
+    line-height: 1.5;
 }
 /* Title of the Extras panel */
 html:not([data-ct-admin]) #jePanelTitle {
@@ -886,6 +888,7 @@ html:not([data-ct-admin]) #jePanelTitle {
 html:not([data-ct-admin]) #jePanelTitle::after {
     content: "Extras";
     font-size: 20px;
+    line-height: 1.5;
 }
 /* Wide windows, with or without a KefinTweaks skin (only the logo link is touched): only the logo, no server name beside it, and larger (the logo file has empty space around the artwork, so it is enlarged inside a clipped box) */
 .MuiAppBar-root .MuiToolbar-root a.MuiButton-root[href="#/"] {
