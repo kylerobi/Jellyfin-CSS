@@ -840,6 +840,19 @@ html:not([data-ct-admin]) .MuiDrawer-root #jellyfinEnhancedSettingsLink .navMenu
     top: 0;
     white-space: nowrap;
 }
+/* The Recommendations entry (Jellyfin Enhanced calls it "Seerr Recommendations") shows just "Recommendations". */
+html:not([data-ct-admin]) .MuiDrawer-root .je-nav-recommendations-item .navMenuOptionText {
+    position: relative;
+    visibility: hidden !important;
+}
+html:not([data-ct-admin]) .MuiDrawer-root .je-nav-recommendations-item .navMenuOptionText::after {
+    content: "Recommendations";
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+}
 /* User settings page entry ("... - User Settings") */
 html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText {
     font-size: 0 !important;
