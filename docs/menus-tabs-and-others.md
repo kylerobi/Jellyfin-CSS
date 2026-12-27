@@ -43,3 +43,7 @@ The banner's own gear menu has more options (Motion effects, Sync page backdrop,
 ## Scrollbar in long menus
 
 Long menus (the user menu behind the avatar, context menus, and the filter, sort and view menus on library pages) scroll inside their panel. The panel now has a light scrollbar thumb on a dark track, so it stands out on the green menu colour. Phones draw their own thin scrollbar that appears only while scrolling and can't be styled (iOS Safari ignores `scrollbar-color` and `::-webkit-scrollbar` for it), so the panel also gets a soft dark shade at the top or bottom edge while there is more to scroll to. The rules are under "Scrollable menus" in `mycss_v12.css` and, like the rest of the theme, only apply when no KefinTweaks skin is chosen. Ticked boxes and switches in these menus use the text colour, so they stay visible in every Jellyfin theme.
+
+## Options menus that don't fit
+
+Jellyfin places the Options menu (the three dots on item pages and cards) once, when it opens. Plugins such as Jellyfin Enhanced and KefinTweaks then add entries, so the end of the menu could run off the bottom of the window. The CSS now moves a menu that doesn't fit up against the bottom edge, and it scrolls when it is taller than the window. This works with every KefinTweaks skin and needs a browser with `position-try` (Chrome and Edge 125, Safari 26, Firefox 147 or newer); older browsers keep Jellyfin's own position.
