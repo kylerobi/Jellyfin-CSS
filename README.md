@@ -3,7 +3,7 @@ Just some CSS mods I use and others I found on reddit
 
 ## Files
 - `mycss_v12.css`: theme for Jellyfin 12. Paste it into Dashboard → Branding → Custom CSS.
-  - Green (`#096b48`) pill buttons with shading and a press effect, a frosted side menu and rounded cards.
+  - Green (`#096b48`) with depth: buttons, open tabs, the user menu and other menus share a light-to-dark gradient. Buttons are raised pills with a press effect, cards have a thin lit edge, and the side menu is frosted. To turn the gradient off, delete the "Green glow" block.
   - KefinTweaks aware: the full theme applies with the "Jellyfin Default" skin. With any other KefinTweaks skin, the skin controls layout and colours and only the button shading is added.
   - Follows Jellyfin's theme setting (Settings → Display → Theme): Dark uses the green, other themes use their own colours.
   - Needs the helper script `kefin-skin-flag.js` (JavaScript Injector plugin) so the theme can tell whether a KefinTweaks skin is active without slow page-wide CSS checks. This makes the home screen load much faster. See [KefinTweaks](docs/kefintweaks.md#helper-script-faster-home-screen).
@@ -27,11 +27,11 @@ Screenshots of `mycss_v12.css` with Jellyfin's Dark theme, once without KefinTwe
 
 **Sign-in page** (the background slowly pans across the server's splash screen)
 
-<img width="720" alt="Sign-in page over the library splash screen, with raised green buttons" src="screenshots/1-sign-in.png" />
+<img width="720" alt="Sign-in page over the library splash screen, with green gradient buttons" src="screenshots/1-sign-in.png" />
 
 **Home** (the header has the menu button, the logo, the tabs and the icons on the right)
 
-<img width="720" alt="Home page with the pill header, library covers, Continue Watching and Next Up" src="screenshots/2-home.png" />
+<img width="720" alt="Home page with the pill header, library covers, gradient tiles for libraries without artwork, Continue Watching and Next Up" src="screenshots/2-home.png" />
 
 **Side menu** (only the logo at the top, then the menu entries)
 
@@ -39,7 +39,7 @@ Screenshots of `mycss_v12.css` with Jellyfin's Dark theme, once without KefinTwe
 
 **Movie details**
 
-<img width="720" alt="Movie details page with labelled raised buttons" src="screenshots/3-details.png" />
+<img width="720" alt="Movie details page with labelled gradient buttons" src="screenshots/3-details.png" />
 
 <img width="720" alt="Cast and crew and More Like This on the movie details page" src="screenshots/3b-cast.png" />
 

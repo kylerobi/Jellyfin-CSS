@@ -8,7 +8,7 @@ In the Jellyfin 12 top bar, tabs placed on the right sit with the other icons at
 
 ## Custom Menu Links
 
-[Custom Menu Links](https://github.com/kylerobi/jellyfin-plugin-custom-menu-links) adds links to the side (hamburger) menu. They're styled like every other menu entry: the menu is a frosted dark panel with a rounded right edge, the page behind it is dimmed, and the open page is a raised green pill. Images set to match the theme colour follow the menu's text colour.
+[Custom Menu Links](https://github.com/kylerobi/jellyfin-plugin-custom-menu-links) adds links to the side (hamburger) menu. They're styled like every other menu entry: the menu is a frosted dark panel with a rounded right edge, the page behind it is dimmed, and the open page is a raised pill with the green gradient. Images set to match the theme colour follow the menu's text colour.
 
 ## LogoSwap
 
@@ -16,7 +16,7 @@ The "LogoSwap CSS" block swaps the Jellyfin logo for the LogoSwap plugin's image
 
 ## Skip intro button
 
-The skip button (`#skipIntro`) gets the same green raised pill. `--skip-hide-duration` in `:root` sets how long it stays on screen.
+The skip button (`#skipIntro`) gets the same raised pill and green gradient. `--skip-hide-duration` in `:root` sets how long it stays on screen.
 
 ## Jellyfish progress bar
 

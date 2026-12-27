@@ -6,16 +6,17 @@ The plugin's defaults already match this theme: green `#096b48`, `2rem` rounding
 
 ## Matching the button shading
 
-To give the plugin's buttons the same raised look as `mycss_v12.css`, paste this into the plugin's **Appearance → Custom CSS**:
+To give the plugin's buttons the same raised look and green gradient as `mycss_v12.css`, paste this into the plugin's **Appearance → Custom CSS**:
 
 ```css
-/* Raised buttons, like mycss_v12.css */
+/* Raised buttons with a gradient, like mycss_v12.css */
+button, .pr-btn, button:hover, .pr-btn:hover {
+    background:
+        radial-gradient(95% 110% at 0% 0%, color-mix(in oklab, var(--pr-accent) 64%, #4df0ae), transparent),
+        radial-gradient(75% 85% at 100% 100%, color-mix(in oklab, var(--pr-accent) 78%, #1fb5a8), transparent),
+        color-mix(in oklab, var(--pr-accent) 42%, #02140f);
+}
 button, .pr-btn {
-    background-image: linear-gradient(180deg,
-        rgba(255, 255, 255, .18) 0%,
-        rgba(255, 255, 255, .05) 45%,
-        rgba(0, 0, 0, .06) 55%,
-        rgba(0, 0, 0, .22) 100%);
     border: 1px solid rgba(0, 0, 0, .35);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, .30),
@@ -46,7 +47,7 @@ Change the colours with the `--pr-*` variables in a `:root { }` block in the sam
 | Variable | Default | What it changes |
 |---|---|---|
 | `--pr-accent` | `#096b48` | Buttons, field labels, focused fields |
-| `--pr-accent-hover` | `#0b8259` | Buttons under the mouse |
+| `--pr-accent-hover` | `#0b8259` | Buttons under the mouse (the gradient above replaces it) |
 | `--pr-round` | `2rem` | Box and button rounding |
 | `--pr-field-round` | `8px` | Text box rounding |
 | `--pr-box` | `#000000bf` | The box everything sits in |

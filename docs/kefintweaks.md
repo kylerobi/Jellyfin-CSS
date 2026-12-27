@@ -8,7 +8,7 @@ KefinTweaks marks every skin stylesheet it loads with `data-kefin-skin`. A small
 
 | KefinTweaks skin | Result |
 |---|---|
-| **Jellyfin Default** (no skin) | The full theme: green pill buttons, header pills, login box, detail page layout, frosted side menu, rounded cards. |
+| **Jellyfin Default** (no skin) | The full theme: green gradient on buttons, header pills and menus, login box, detail page layout, frosted side menu, rounded cards. |
 | **Any other skin** (ElegantFin, NetFin, GlassFin, Zombie...) | The skin's own layout and colours, including its colour schemes. Only a colour-neutral button shading is added: a light top edge, a darker bottom edge, a drop shadow, and a lift on hover / press-down on click. Hover and pressed colours stay the skin's. |
 
 How it works, for anyone editing the file:
