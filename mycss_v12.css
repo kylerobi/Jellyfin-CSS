@@ -1849,6 +1849,16 @@ html:not([data-theme="dark"]):not([data-kt-skinned]) {
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).formDialogFooter:not(.formDialogFooter-clear) {
     background-color: var(--glow-button-deep);
 }
+/* Title and bottom bar of the Jellyfin Enhanced panel (their colour is set in the element itself) */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#jellyfin-enhanced-panel :is(.panel-header, .panel-footer) {
+    background: var(--glow-fill) !important;
+}
+/* The panel's title is drawn in the theme colour, which can't be read on it */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#jePanelTitle,
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#jePanelTitle * {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
 /* Text boxes and dropdowns */
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).emby-select-withcolor,
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).emby-input,
