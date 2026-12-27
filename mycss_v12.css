@@ -840,12 +840,22 @@ html:not([data-ct-admin]) .MuiDrawer-root #jellyfinEnhancedSettingsLink .navMenu
     top: 0;
     white-space: nowrap;
 }
-/* The Recommendations entry (Jellyfin Enhanced calls it "Seerr Recommendations") shows just "Recommendations". */
-html:not([data-ct-admin]) .MuiDrawer-root .je-nav-recommendations-item .navMenuOptionText {
+/* Jellyfin Enhanced's "Seerr Recommendations" shows as "Recommendations" everywhere it appears: the side menu entry (Jellyfin's drawer, the older drawer and the KefinTweaks desktop drawer), the home tab, and the page's heading and top bar title. The original word is hidden and the new one drawn over the same spot, in the same font, so every skin keeps its own look. */
+html:not([data-ct-admin]) .MuiDrawer-root .je-nav-recommendations-item .navMenuOptionText,
+html:not([data-ct-admin]) .mainDrawer .je-nav-recommendations-item .navMenuOptionText,
+html:not([data-ct-admin]) [data-kefin-desktop-drawer] .je-nav-recommendations-item .navMenuOptionText,
+html:not([data-ct-admin]) #je-native-tab-btn-recommendations .emby-button-foreground,
+html:not([data-ct-admin]) #je-recommendations-page .je-page-name,
+html:not([data-ct-admin]):has(#je-recommendations-page:not(.hide)) .headerLeft .pageTitle {
     position: relative;
     visibility: hidden !important;
 }
-html:not([data-ct-admin]) .MuiDrawer-root .je-nav-recommendations-item .navMenuOptionText::after {
+html:not([data-ct-admin]) .MuiDrawer-root .je-nav-recommendations-item .navMenuOptionText::after,
+html:not([data-ct-admin]) .mainDrawer .je-nav-recommendations-item .navMenuOptionText::after,
+html:not([data-ct-admin]) [data-kefin-desktop-drawer] .je-nav-recommendations-item .navMenuOptionText::after,
+html:not([data-ct-admin]) #je-native-tab-btn-recommendations .emby-button-foreground::after,
+html:not([data-ct-admin]) #je-recommendations-page .je-page-name::after,
+html:not([data-ct-admin]):has(#je-recommendations-page:not(.hide)) .headerLeft .pageTitle::after {
     content: "Recommendations";
     visibility: visible;
     position: absolute;
