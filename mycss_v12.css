@@ -1930,4 +1930,26 @@ img:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)[src*="icon
 .cardImageIcon.live_tv::before {
     content: none !important;
 }
+/* Announcement banner (JellyFlare plugin): while it shows, lower the whole page - header, side menus and
+   content - by the banner's height. A transform makes body the containing block for fixed elements, so
+   everything fixed to the window moves down together, including menus other add-ons attach to body.
+   Layout only, no colours. */
+body.jf-banner-active {
+    transform: translateY(var(--jf-h));
+    height: calc(100% - var(--jf-h));
+    transition: transform var(--jf-dur, .3s) ease;
+}
+@media (max-width: 600px) {
+    body.jf-banner-active { transform: translateY(var(--jf-h-m)); height: calc(100% - var(--jf-h-m)); }
+}
+body.jf-banner-active #jf-jellyflare { top: calc(-1 * var(--jf-h)) !important; }
+@media (max-width: 600px) { body.jf-banner-active #jf-jellyflare { top: calc(-1 * var(--jf-h-m)) !important; } }
+/* the plugin's own per-element offsets would shift things twice */
+html body.jf-banner-active .skinHeader,
+html body.jf-banner-active .mainDrawer,
+html body.jf-banner-active.jf-modern header.MuiAppBar-root { top: 0 !important; }
+html body.jf-banner-active .mainDrawer { height: 100% !important; }
+html body.jf-banner-active.jf-modern main { margin-top: 0 !important; }
+body.hide-scroll { transform: none; height: 100%; }
+
 /* @end-always-on */
