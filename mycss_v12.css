@@ -1488,7 +1488,8 @@ div:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#loginPage 
   font-size: 1.5em;
   font-weight: 300;
   transition: 0.2s ease;
-  color: var(--theme-base-colour);
+  /* A light shade of the theme colour, readable on the grey box */
+  color: var(--label-colour, color-mix(in oklab, var(--theme-base-colour) 40%, white));
 }
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#loginPage .inputContainer:focus,
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#loginPage .inputContainer:focus-within {
@@ -1802,6 +1803,7 @@ img:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)[src*="icon
     --glow-deep: color-mix(in oklab, var(--theme-base-colour) 50%, #02140f);
     --glow-button-light: color-mix(in oklab, var(--theme-base-colour) 64%, #4df0ae);
     --glow-button-deep: color-mix(in oklab, var(--theme-base-colour) 42%, #02140f);
+    --label-colour: color-mix(in oklab, var(--theme-base-colour) 45%, #4df0ae);
 }
 /* The same light on buttons, open tabs, menus and icons. The light corner is a little calmer than on the tiles, so their text stays readable. */
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *):root {
@@ -1819,6 +1821,7 @@ html:not([data-theme="dark"]):not([data-kt-skinned]) {
     --glow-deep: color-mix(in oklab, var(--theme-base-colour) 55%, black);
     --glow-button-light: color-mix(in oklab, var(--theme-base-colour) 88%, white);
     --glow-button-deep: color-mix(in oklab, var(--theme-base-colour) 74%, black);
+    --label-colour: color-mix(in oklab, var(--theme-base-colour) 45%, white);
 }
 /* Cards without artwork: light falls in from the top left and a fainter one from the bottom right */
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).card:not(.dashboardSection .card) .defaultCardBackground {
