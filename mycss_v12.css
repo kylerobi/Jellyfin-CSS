@@ -515,16 +515,31 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
     padding-top: 8.5em;
 }
 
-:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).layout-desktop .detailPagePrimaryContent {
-    padding-top: 135px;
-    padding-left: 300px;
-    min-height: 325px;
+/* Title, info line and buttons sit in one column beside the poster, so extra lines (an original
+   title, a long name, a second row of tags) push the buttons down instead of ending up under them. */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).layout-desktop .detailRibbon {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    margin-left: 300px;
+}
+
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).layout-desktop .infoWrapper {
+    flex: none;
+    padding-top: 119px;
+    padding-left: 0;
 }
 
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).layout-desktop .mainDetailButtons {
-    margin-top: 350px;
-    margin-left: 292px;
-    position: absolute;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    margin: 0 0 0 -8px;
+}
+
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).layout-desktop .detailPagePrimaryContent {
+    padding-top: 10px;
+    padding-left: 300px;
+    min-height: 325px;
 }
 
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).layout-mobile .mainDetailButtons {
@@ -626,11 +641,6 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).detailRibbon {
     background: unset;
     padding-left: 0 !important;
-}
-
-:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).layout-desktop .infoWrapper {
-    padding-top: 226px;
-    padding-left: 300px;
 }
 
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).itemBackdrop::before {
