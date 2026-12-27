@@ -1546,6 +1546,10 @@ div:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#loginPage 
     -webkit-backdrop-filter: none !important;
     box-shadow: none;
 }
+/* White text, so the entries stay readable on the lighter corner */
+html[data-theme="dark"]:where(html:not([data-kt-skinned])) .MuiMenu-paper .MuiMenuItem-root {
+    color: #fff;
+}
 /* The entries let the menu's own colour through */
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper .MuiMenuItem-root:not(.Mui-selected) {
     background: transparent;
@@ -1796,14 +1800,14 @@ img:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)[src*="icon
     --glow-light: color-mix(in oklab, var(--theme-base-colour) 50%, #4df0ae);
     --glow-second: color-mix(in oklab, var(--theme-base-colour) 78%, #1fb5a8);
     --glow-deep: color-mix(in oklab, var(--theme-base-colour) 50%, #02140f);
-    --glow-button-light: color-mix(in oklab, var(--theme-base-colour) 78%, #4df0ae);
-    --glow-button-deep: color-mix(in oklab, var(--theme-base-colour) 62%, #02140f);
+    --glow-button-light: color-mix(in oklab, var(--theme-base-colour) 64%, #4df0ae);
+    --glow-button-deep: color-mix(in oklab, var(--theme-base-colour) 42%, #02140f);
 }
-/* The same light on buttons, open tabs and icons. A little calmer than on the tiles, so their text stays readable. */
+/* The same light on buttons, open tabs, menus and icons. The light corner is a little calmer than on the tiles, so their text stays readable. */
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *):root {
     --glow-corners:
-        radial-gradient(90% 150% at 0% 0%, var(--glow-button-light), transparent),
-        radial-gradient(70% 130% at 100% 100%, var(--theme-base-colour), transparent);
+        radial-gradient(95% 110% at 0% 0%, var(--glow-button-light), transparent),
+        radial-gradient(75% 85% at 100% 100%, var(--glow-second), transparent);
     --glow-fill:
         var(--glow-corners),
         linear-gradient(var(--glow-button-deep), var(--glow-button-deep));
@@ -1813,8 +1817,8 @@ html:not([data-theme="dark"]):not([data-kt-skinned]) {
     --glow-light: color-mix(in oklab, var(--theme-base-colour) 82%, white);
     --glow-second: color-mix(in oklab, var(--theme-base-colour) 92%, white);
     --glow-deep: color-mix(in oklab, var(--theme-base-colour) 55%, black);
-    --glow-button-light: color-mix(in oklab, var(--theme-base-colour) 92%, white);
-    --glow-button-deep: color-mix(in oklab, var(--theme-base-colour) 68%, black);
+    --glow-button-light: color-mix(in oklab, var(--theme-base-colour) 88%, white);
+    --glow-button-deep: color-mix(in oklab, var(--theme-base-colour) 74%, black);
 }
 /* Cards without artwork: light falls in from the top left and a fainter one from the bottom right */
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).card:not(.dashboardSection .card) .defaultCardBackground {
