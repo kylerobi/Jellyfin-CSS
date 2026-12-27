@@ -1915,6 +1915,35 @@ img:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)[src*="icon
     margin-right: .3rem !important;
 }
 
+/* KefinTweaks category bar on phones (Home, Discover...): KefinTweaks draws it with the classes of Jellyfin's top bar,
+   so the transparent top bar rules above made it see-through. Give it the same glass as the menus, floating above the bottom edge. */
+@media (max-width: 899px) {
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#kefin-home-category-rail .kefin-home-category-rail.kefin-home-chrome {
+        left: .75rem !important;
+        right: .75rem !important;
+        bottom: max(.5rem, env(safe-area-inset-bottom)) !important;
+        padding: .35rem .5rem !important;
+        border-radius: var(--theme-roundness) !important;
+        border: 1px solid rgba(255, 255, 255, .1) !important;
+        color: var(--theme-text-colour) !important;
+        background: color-mix(in srgb, var(--theme-menu-background-colour) 94%, transparent) !important;
+        backdrop-filter: blur(var(--theme-blur)) saturate(1.2) !important;
+        -webkit-backdrop-filter: blur(var(--theme-blur)) saturate(1.2) !important;
+        box-shadow: inset 0 1px var(--theme-menu-shadow-colour), 0 8px 24px -8px rgba(0, 0, 0, .6) !important;
+    }
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#kefin-home-category-rail .kefin-home-category-btn {
+        color: var(--theme-text-colour);
+        border-radius: var(--theme-roundness);
+    }
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#kefin-home-category-rail :is(.kefin-home-category-btn.is-active, .kefin-home-category-item.is-active .kefin-home-category-btn, .kefin-home-category-item.is-active .kefin-home-category-btn-label) {
+        color: var(--theme-text-colour);
+        background: rgba(255, 255, 255, .16);
+    }
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#kefin-home-category-rail .kefin-home-category-item.is-active .kefin-home-category-btn-label {
+        background: none;
+    }
+}
+
 /* @always-on */
 /* Live TV tile on the home screen: a TV with antennas and a "live" pill instead of the stock TV-with-play glyph.
    Only the shape changes. The icon is drawn with the glyph's own colour (currentColor), so every skin
