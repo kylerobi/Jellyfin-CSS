@@ -846,6 +846,7 @@ html:not([data-ct-admin]) .mainDrawer .je-nav-recommendations-item .navMenuOptio
 html:not([data-ct-admin]) [data-kefin-desktop-drawer] .je-nav-recommendations-item .navMenuOptionText,
 html:not([data-ct-admin]) #je-native-tab-btn-recommendations .emby-button-foreground,
 html:not([data-ct-admin]) #je-recommendations-page .je-page-name,
+html:not([data-ct-admin]) .je-reco-heading .je-page-name,
 html:not([data-ct-admin]):has(#je-recommendations-page:not(.hide)) .headerLeft .pageTitle {
     position: relative;
     visibility: hidden !important;
@@ -855,6 +856,7 @@ html:not([data-ct-admin]) .mainDrawer .je-nav-recommendations-item .navMenuOptio
 html:not([data-ct-admin]) [data-kefin-desktop-drawer] .je-nav-recommendations-item .navMenuOptionText::after,
 html:not([data-ct-admin]) #je-native-tab-btn-recommendations .emby-button-foreground::after,
 html:not([data-ct-admin]) #je-recommendations-page .je-page-name::after,
+html:not([data-ct-admin]) .je-reco-heading .je-page-name::after,
 html:not([data-ct-admin]):has(#je-recommendations-page:not(.hide)) .headerLeft .pageTitle::after {
     content: "Recommendations";
     visibility: visible;
@@ -862,6 +864,12 @@ html:not([data-ct-admin]):has(#je-recommendations-page:not(.hide)) .headerLeft .
     left: 0;
     top: 0;
     white-space: nowrap;
+}
+/* The page heading's purple Seerr logo becomes a plain sparkle, the same one the side menu uses. */
+html:not([data-ct-admin]) .je-reco-heading img.je-page-icon[src*="seerr"] {
+    content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23d9dedb%22 d=%22M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z%22/%3E%3C/svg%3E");
+    height: 32px;
+    width: 32px;
 }
 /* User settings page entry ("... - User Settings") */
 html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText {
