@@ -2172,14 +2172,33 @@ html body.jf-banner-active [data-kefin-desktop-hamburger] { top: calc(var(--jf-h
 }
 /* Options menus (the three dots on item pages and cards): Jellyfin places the menu once, when it opens, and
    plugins then add more entries, so the end could run off the bottom of the window out of reach. When it
-   doesn't fit, it now sits against the bottom edge instead, and scrolls if it is taller than the window.
+   doesn't fit, it now sits against the bottom edge, the right edge or both, and scrolls if it is taller than
+   the window. All three are needed: a position is only used when the menu fits in both directions.
    Browsers without position-try (Safari before 26, Firefox before 147) keep Jellyfin's own position. */
 @position-try --menu-above-bottom {
     top: auto;
     bottom: 10px;
 }
+@position-try --menu-beside-right {
+    left: auto;
+    right: 10px;
+}
+@position-try --menu-in-corner {
+    top: auto;
+    left: auto;
+    right: 10px;
+    bottom: 10px;
+}
 .actionSheet.actionsheet-not-fullscreen {
-    position-try-fallbacks: --menu-above-bottom;
+    max-height: calc(100% - 20px);
+    position-try-fallbacks: --menu-above-bottom, --menu-beside-right, --menu-in-corner;
+}
+/* Lower rows in short windows with a mouse, so a long menu fits without scrolling */
+@media (max-height: 900px) and (hover: hover) and (pointer: fine) {
+    .actionSheet.actionsheet-not-fullscreen .actionSheetMenuItem .actionsheetListItemBody {
+        padding-top: 2px !important;
+        padding-bottom: 2px !important;
+    }
 }
 /* Jellyfin Enhanced can add its Report Issue button twice while a page loads: show only the first */
 .mainDetailButtons :is(.jellyseerr-report-issue-icon, .jellyseerr-report-unavailable-icon) ~ :is(.jellyseerr-report-issue-icon, .jellyseerr-report-unavailable-icon) {
