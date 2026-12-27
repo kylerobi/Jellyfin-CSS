@@ -1926,7 +1926,7 @@ img:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)[src*="icon
         border-radius: var(--theme-roundness) !important;
         border: 1px solid rgba(255, 255, 255, .1) !important;
         color: var(--theme-text-colour) !important;
-        background: color-mix(in srgb, var(--theme-menu-background-colour) 94%, transparent) !important;
+        background: color-mix(in srgb, var(--theme-menu-background-colour) 55%, transparent) !important;
         backdrop-filter: blur(var(--theme-blur)) saturate(1.2) !important;
         -webkit-backdrop-filter: blur(var(--theme-blur)) saturate(1.2) !important;
         box-shadow: inset 0 1px var(--theme-menu-shadow-colour), 0 8px 24px -8px rgba(0, 0, 0, .6) !important;
