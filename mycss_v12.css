@@ -1997,4 +1997,24 @@ img:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)[src*="icon
 .cardImageIcon.live_tv::before {
     content: none !important;
 }
+/* Announcement banner (JellyFlare plugin): while it shows, side menus start below it instead of sliding
+   under it, so the whole page - header, side menus and content - sits below the banner. Layout only,
+   no colours. The plugin already moves the header and the main content. */
+html body.jf-banner-active .MuiDrawer-paper,
+html body.jf-banner-active .MuiDrawer-root[data-kefin-desktop-drawer] .MuiDrawer-paper {
+    top: var(--jf-h) !important;
+    height: calc(100% - var(--jf-h)) !important;
+}
+html body.jf-banner-active .MuiDrawer-root[data-kefin-desktop-drawer],
+html body.jf-banner-active .MuiDrawer-root.MuiDrawer-modal { top: var(--jf-h) !important; }
+html body.jf-banner-active [data-kefin-desktop-hamburger] { top: calc(var(--jf-h) + 1px) !important; }
+@media (max-width: 600px) {
+    html body.jf-banner-active .MuiDrawer-paper,
+    html body.jf-banner-active .MuiDrawer-root[data-kefin-desktop-drawer] .MuiDrawer-paper {
+        top: var(--jf-h-m) !important;
+        height: calc(100% - var(--jf-h-m)) !important;
+    }
+    html body.jf-banner-active .MuiDrawer-root[data-kefin-desktop-drawer],
+    html body.jf-banner-active .MuiDrawer-root.MuiDrawer-modal { top: var(--jf-h-m) !important; }
+}
 /* @end-always-on */
