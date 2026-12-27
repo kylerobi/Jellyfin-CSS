@@ -324,7 +324,9 @@ html:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
 
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiDrawer-modal .MuiDrawer-paper {
     background-color: rgba(16, 16, 16, .88) !important;
-    background-image: linear-gradient(180deg, color-mix(in srgb, var(--theme-base-colour) 18%, transparent), transparent 220px) !important;
+    background-image:
+        radial-gradient(130% 55% at 0% 0%, color-mix(in srgb, var(--theme-base-colour) 60%, transparent), transparent),
+        radial-gradient(120% 45% at 100% 100%, color-mix(in srgb, var(--theme-base-colour) 38%, transparent), transparent) !important;
     backdrop-filter: blur(var(--theme-blur)) saturate(140%);
     -webkit-backdrop-filter: blur(var(--theme-blur)) saturate(140%);
     border-right: 1px solid rgba(255, 255, 255, .08) !important;
@@ -344,7 +346,7 @@ html:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
 }
 
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiDrawer-modal .MuiListItemButton-root.Mui-selected {
-    background: var(--theme-menu-background-colour) !important;
+    background: var(--glow-fill) !important;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, .25),
         0 3px 0 var(--button-lip-colour),
@@ -1002,7 +1004,7 @@ html:not([data-ct-admin]) #jePanelTitle::after {
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root :is([aria-current="page"], .Mui-selected, .MuiButton-root.active, .MuiIconButton-root.Mui-disabled[href*="search" i]) {
     opacity: 1 !important;
     color: #fff !important;
-    background: var(--theme-base-colour) !important;
+    background: var(--glow-fill) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 8px color-mix(in srgb, var(--theme-base-colour) 45%, transparent) !important;
 }
 /* The open page, for header links that don't use aria-current: Jellyfin's own links switch to colorPrimary, and Jellyfin Enhanced's header icons are matched by the page that is showing */
@@ -1012,7 +1014,7 @@ html:not([data-ct-admin]) #jePanelTitle::after {
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *):is(html[data-kt-je-tab~="recommendations"], #kt-x.kt-x.kt-x.kt-x) .MuiAppBar-root.MuiAppBar-positionFixed .MuiToolbar-root #je-native-tab-link-recommendations {
     opacity: 1 !important;
     color: #fff !important;
-    background: var(--theme-base-colour) !important;
+    background: var(--glow-fill) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 8px color-mix(in srgb, var(--theme-base-colour) 45%, transparent) !important;
 }
 @media (max-width: 480px) {
@@ -1531,17 +1533,29 @@ div:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#loginPage 
     backdrop-filter: blur(var(--theme-blur));
     -webkit-backdrop-filter: blur(var(--theme-blur));
     background:
-        linear-gradient(var(--theme-menu-background-colour) 30%, transparent) top / 100% 28px no-repeat local,
-        linear-gradient(transparent, var(--theme-menu-background-colour) 70%) bottom / 100% 28px no-repeat local,
+        var(--glow-corners), /* on top of the fades' covers, which have to match the plain colour at the back */
+        linear-gradient(var(--glow-button-deep) 30%, transparent) top / 100% 28px no-repeat local,
+        linear-gradient(transparent, var(--glow-button-deep) 70%) bottom / 100% 28px no-repeat local,
         radial-gradient(farthest-side at 50% 0, rgba(0, 0, 0, .5), transparent) top / 100% 14px no-repeat scroll,
         radial-gradient(farthest-side at 50% 100%, rgba(0, 0, 0, .5), transparent) bottom / 100% 14px no-repeat scroll,
-        linear-gradient(var(--theme-menu-background-colour), var(--theme-menu-background-colour)) !important;
+        linear-gradient(var(--glow-button-deep), var(--glow-button-deep)) !important;
 }
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper > .MuiMenu-list {
     background: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     box-shadow: none;
+}
+/* White text, so the entries stay readable on the lighter corner */
+html[data-theme="dark"]:where(html:not([data-kt-skinned])) .MuiMenu-paper .MuiMenuItem-root {
+    color: #fff;
+}
+/* The entries let the menu's own colour through */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper .MuiMenuItem-root:not(.Mui-selected) {
+    background: transparent;
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper .MuiMenuItem-root:not(.Mui-selected):is(:hover, .Mui-focusVisible) {
+    background: rgba(255, 255, 255, .14);
 }
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiMenu-paper::-webkit-scrollbar {
     width: 8px;
@@ -1690,10 +1704,6 @@ img:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)[src*="icon
    colours. To turn it all off, delete this block. */
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *):root {
     --button-lip-colour: color-mix(in srgb, var(--theme-base-colour) 55%, black);   /* darker shade under each button */
-    --button-shine: linear-gradient(180deg,
-        rgba(255, 255, 255, .12) 0%,
-        rgba(255, 255, 255, .03) 50%,
-        rgba(0, 0, 0, .10) 100%);
     --button-depth:
         inset 0 1px 0 rgba(255, 255, 255, .20),
         0 2px 0 var(--button-lip-colour),
@@ -1717,7 +1727,7 @@ img:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)[src*="icon
     background-color: var(--theme-menu-background-colour) !important;
     border-radius: var(--theme-roundness) !important;
     color: var(--theme-text-colour) !important;
-    background-image: var(--button-shine) !important;
+    background-image: var(--glow-fill) !important;
     border: 1px solid rgba(255, 255, 255, .06) !important;
     box-shadow: var(--button-depth) !important;
     letter-spacing: .02em;
@@ -1764,22 +1774,133 @@ img:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)[src*="icon
 
 /* Cards float a little and rise gently on hover */
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).card:not(.dashboardSection .card) .cardScalable {
-    border-radius: var(--rounded-cards);
-    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .05);
+    border-radius: var(--rounded-cards) !important; /* also while focused in the TV layout */
+    box-shadow: 0 18px 32px -14px rgba(0, 0, 0, .9), 0 0 30px -12px color-mix(in srgb, var(--theme-base-colour) 60%, transparent);
     transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease;
 }
 @media (hover: hover) {
     :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).card:not(.dashboardSection .card):hover .cardScalable {
         transform: translateY(-4px);
-        box-shadow: 0 18px 34px -14px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .10);
+        box-shadow: 0 24px 40px -16px rgba(0, 0, 0, .9), 0 0 36px -8px color-mix(in srgb, var(--theme-base-colour) 85%, transparent);
     }
 }
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).cardText {
     letter-spacing: .01em;
+    position: relative; /* keeps the titles above the cards' shadows */
 }
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).cardText-secondary {
     opacity: .7;
 }
+
+/* Green glow
+   Gives the pages depth: gradient tiles for cards without artwork, a thin lit edge on every card,
+   soft light in two corners of the page and a small bar beside each home screen heading. Everything is mixed from
+   the theme colour, so other Jellyfin themes glow in their own colour. To turn it off, delete this block. */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *):root {
+    --glow-light: color-mix(in oklab, var(--theme-base-colour) 50%, #4df0ae);
+    --glow-second: color-mix(in oklab, var(--theme-base-colour) 78%, #1fb5a8);
+    --glow-deep: color-mix(in oklab, var(--theme-base-colour) 50%, #02140f);
+    --glow-button-light: color-mix(in oklab, var(--theme-base-colour) 64%, #4df0ae);
+    --glow-button-deep: color-mix(in oklab, var(--theme-base-colour) 42%, #02140f);
+}
+/* The same light on buttons, open tabs, menus and icons. The light corner is a little calmer than on the tiles, so their text stays readable. */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *):root {
+    --glow-corners:
+        radial-gradient(95% 110% at 0% 0%, var(--glow-button-light), transparent),
+        radial-gradient(75% 85% at 100% 100%, var(--glow-second), transparent);
+    --glow-fill:
+        var(--glow-corners),
+        linear-gradient(var(--glow-button-deep), var(--glow-button-deep));
+}
+/* Another Jellyfin theme picked: shades of that theme's colour instead of green ones */
+html:not([data-theme="dark"]):not([data-kt-skinned]) {
+    --glow-light: color-mix(in oklab, var(--theme-base-colour) 82%, white);
+    --glow-second: color-mix(in oklab, var(--theme-base-colour) 92%, white);
+    --glow-deep: color-mix(in oklab, var(--theme-base-colour) 55%, black);
+    --glow-button-light: color-mix(in oklab, var(--theme-base-colour) 88%, white);
+    --glow-button-deep: color-mix(in oklab, var(--theme-base-colour) 74%, black);
+}
+/* Cards without artwork: light falls in from the top left and a fainter one from the bottom right */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).card:not(.dashboardSection .card) .defaultCardBackground {
+    background-image:
+        radial-gradient(90% 130% at 0% 0%, var(--glow-light), transparent),
+        radial-gradient(75% 105% at 100% 100%, var(--glow-second), transparent),
+        linear-gradient(var(--glow-deep), var(--glow-deep));
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).card:not(.dashboardSection .card) .defaultCardBackground .cardImageIcon {
+    color: #fff;
+    text-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+}
+/* Ticked boxes, round list icons, the avatar, the play button on cards and guide tabs */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).emby-checkbox:checked + span + .checkboxOutline,
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).listItemIcon:not(.listItemIcon-transparent, .notification_important, .notifications),
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAvatar-root,
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).cardOverlayContainer > .cardOverlayFab-primary,
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).guide-date-tab-button.emby-tab-button-active,
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiTabs-centered .MuiTab-root {
+    background-image: var(--glow-fill);
+}
+/* Pop-up windows and messages, and the open page in the classic side menu */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).dialog,
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).toast.toastVisible {
+    background-image: var(--glow-fill);
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).navMenuOption-selected {
+    background: var(--glow-fill) !important;
+}
+/* Their title and button bars stay one plain, darker shade, since the content scrolls under them */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).formDialogHeader:not(.formDialogHeader-clear),
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).formDialogFooter:not(.formDialogFooter-clear) {
+    background-color: var(--glow-button-deep);
+}
+/* Title and bottom bar of the Jellyfin Enhanced panel (their colour is set in the element itself) */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#jellyfin-enhanced-panel :is(.panel-header, .panel-footer) {
+    background: var(--glow-fill) !important;
+}
+/* The panel's title is drawn in the theme colour, which can't be read on it */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#jePanelTitle,
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#jePanelTitle * {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+/* Text boxes and dropdowns */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).emby-select-withcolor,
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).emby-input,
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).emby-textarea {
+    background-image: var(--glow-fill);
+}
+/* Lit edge, drawn over the artwork */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).card:not(.dashboardSection .card) .cardScalable::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
+/* Page light. Pages with a backdrop picture keep the picture as it is. */
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).backgroundContainer:not(.withBackdrop) {
+    background-image:
+        radial-gradient(75% 70% at 0% 0%,
+            color-mix(in srgb, var(--theme-base-colour) 38%, transparent),
+            color-mix(in srgb, var(--theme-base-colour) 22%, transparent) 30%,
+            color-mix(in srgb, var(--theme-base-colour) 8%, transparent) 62%, transparent),
+        radial-gradient(75% 70% at 100% 100%,
+            color-mix(in srgb, var(--theme-base-colour) 28%, transparent),
+            color-mix(in srgb, var(--theme-base-colour) 16%, transparent) 30%,
+            color-mix(in srgb, var(--theme-base-colour) 6%, transparent) 62%, transparent);
+}
+:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).homePage .sectionTitle::before {
+    content: "";
+    display: inline-block;
+    width: .2em;
+    height: .9em;
+    margin-inline-end: .5em;
+    border-radius: 1em;
+    vertical-align: -.08em;
+    background: linear-gradient(var(--glow-light), var(--theme-base-colour));
+}
+/**********/
 
 /* Sign-in box: frosted glass with a hairline edge */
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#loginPage .padded-left.padded-right.padded-bottom-page {
