@@ -708,10 +708,10 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
 @property --top-bar-fill {
     syntax: "<percentage>";
     inherits: true;
-    initial-value: 40%;
+    initial-value: 30%;
 }
 @keyframes topBarPillSolid {
-    to { --top-bar-fill: 80%; }
+    to { --top-bar-fill: 62%; }
 }
 :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *).MuiAppBar-root.MuiAppBar-positionFixed {
     background: transparent !important;
@@ -729,7 +729,7 @@ progress:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *) {
     border: 1px solid rgba(255, 255, 255, .08);
     background:
         linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 70%),
-        color-mix(in srgb, var(--theme-background-colour) var(--top-bar-fill, 60%), transparent);
+        color-mix(in srgb, var(--theme-background-colour) var(--top-bar-fill, 50%), transparent);
     backdrop-filter: blur(calc(var(--theme-blur) * 1.5)) saturate(1.3);
     -webkit-backdrop-filter: blur(calc(var(--theme-blur) * 1.5)) saturate(1.3);
     box-shadow:
@@ -826,6 +826,7 @@ html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeade
 html:not([data-ct-admin]) .MuiDrawer-root .jellyfinEnhancedSection .sidebarHeader::after {
     content: "Extras";
     font-size: 1rem;
+    line-height: 1.5;
 }
 /* Only the Extras entry itself is renamed; the other entries in this group (Calendar, Bookmarks and so on) keep their names. The original word is hidden and the new one is drawn over the same spot, in the same font. */
 html:not([data-ct-admin]) .MuiDrawer-root #jellyfinEnhancedSettingsLink .navMenuOptionText {
@@ -840,6 +841,37 @@ html:not([data-ct-admin]) .MuiDrawer-root #jellyfinEnhancedSettingsLink .navMenu
     top: 0;
     white-space: nowrap;
 }
+/* Jellyfin Enhanced's "Seerr Recommendations" shows as "Recommendations" everywhere it appears: the side menu entry (Jellyfin's drawer, the older drawer and the KefinTweaks desktop drawer), the home tab, and the page's heading and top bar title. The original word is hidden and the new one drawn over the same spot, in the same font, so every skin keeps its own look. */
+html:not([data-ct-admin]) .MuiDrawer-root .je-nav-recommendations-item .navMenuOptionText,
+html:not([data-ct-admin]) .mainDrawer .je-nav-recommendations-item .navMenuOptionText,
+html:not([data-ct-admin]) [data-kefin-desktop-drawer] .je-nav-recommendations-item .navMenuOptionText,
+html:not([data-ct-admin]) #je-native-tab-btn-recommendations .emby-button-foreground,
+html:not([data-ct-admin]) #je-recommendations-page .je-page-name,
+html:not([data-ct-admin]) .je-reco-heading .je-page-name,
+html:not([data-ct-admin]):has(#je-recommendations-page:not(.hide)) .headerLeft .pageTitle {
+    position: relative;
+    visibility: hidden !important;
+}
+html:not([data-ct-admin]) .MuiDrawer-root .je-nav-recommendations-item .navMenuOptionText::after,
+html:not([data-ct-admin]) .mainDrawer .je-nav-recommendations-item .navMenuOptionText::after,
+html:not([data-ct-admin]) [data-kefin-desktop-drawer] .je-nav-recommendations-item .navMenuOptionText::after,
+html:not([data-ct-admin]) #je-native-tab-btn-recommendations .emby-button-foreground::after,
+html:not([data-ct-admin]) #je-recommendations-page .je-page-name::after,
+html:not([data-ct-admin]) .je-reco-heading .je-page-name::after,
+html:not([data-ct-admin]):has(#je-recommendations-page:not(.hide)) .headerLeft .pageTitle::after {
+    content: "Recommendations";
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+}
+/* The page heading's purple Seerr logo becomes a plain sparkle, the same one the side menu uses. */
+html:not([data-ct-admin]) .je-reco-heading img.je-page-icon[src*="seerr"] {
+    content: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23d9dedb%22 d=%22M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z%22/%3E%3C/svg%3E");
+    height: 32px;
+    width: 32px;
+}
 /* User settings page entry ("... - User Settings") */
 html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText {
     font-size: 0 !important;
@@ -847,6 +879,7 @@ html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText {
 html:not([data-ct-admin]) #jellyfinEnhancedUserPrefsLink .listItemBodyText::after {
     content: "Extras - User Settings";
     font-size: 1rem;
+    line-height: 1.5;
 }
 /* Title of the Extras panel */
 html:not([data-ct-admin]) #jePanelTitle {
@@ -855,6 +888,7 @@ html:not([data-ct-admin]) #jePanelTitle {
 html:not([data-ct-admin]) #jePanelTitle::after {
     content: "Extras";
     font-size: 20px;
+    line-height: 1.5;
 }
 /* Wide windows, with or without a KefinTweaks skin (only the logo link is touched): only the logo, no server name beside it, and larger (the logo file has empty space around the artwork, so it is enlarged inside a clipped box) */
 .MuiAppBar-root .MuiToolbar-root a.MuiButton-root[href="#/"] {
@@ -882,13 +916,13 @@ html:not([data-ct-admin]) #jePanelTitle::after {
 }
 /* Below the width where Jellyfin folds the logo and tabs into the side menu, the logo stays in the bar, beside the menu button */
 @media (max-width: 899.95px) {
-    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root > button.MuiIconButton-root {
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root)) > button.MuiIconButton-root {
         order: -1;
     }
-    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root)) {
         min-height: 3.2rem;
     }
-    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root))::before {
         content: "";
         order: 0;
         flex: 0 0 auto;
@@ -899,9 +933,13 @@ html:not([data-ct-admin]) #jePanelTitle::after {
         background: url("/logoswap/image?v=1776961687346") center / auto 118% no-repeat;
         pointer-events: none;
     }
+    /* Library pages have a second row (title, shuffle, filter, sort) with no logo: a little room on its left edge */
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root ~ .MuiToolbar-root {
+        padding-left: .75rem !important;
+    }
     /* Phones have less room: a slightly smaller logo */
     @media (max-width: 480px) {
-        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root::before {
+        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root))::before {
             width: 3.9rem;
             height: 2.5rem;
             background-size: auto 190%;
@@ -909,7 +947,7 @@ html:not([data-ct-admin]) #jePanelTitle::after {
             margin-left: .8rem;
         }
         /* A roomier bar on phones, so the logo and icons have more height */
-        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root {
+        html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root)) {
             min-height: 3.4rem;
         }
     }
@@ -1913,6 +1951,35 @@ img:where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)[src*="icon
     left: auto !important;
     top: auto !important;
     margin-right: .3rem !important;
+}
+
+/* KefinTweaks category bar on phones (Home, Discover...): KefinTweaks draws it with the classes of Jellyfin's top bar,
+   so the transparent top bar rules above made it see-through. Give it the same glass as the menus, floating above the bottom edge. */
+@media (max-width: 899px) {
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#kefin-home-category-rail .kefin-home-category-rail.kefin-home-chrome {
+        left: .75rem !important;
+        right: .75rem !important;
+        bottom: max(.5rem, env(safe-area-inset-bottom)) !important;
+        padding: .35rem .5rem !important;
+        border-radius: var(--theme-roundness) !important;
+        border: 1px solid rgba(255, 255, 255, .1) !important;
+        color: var(--theme-text-colour) !important;
+        background: color-mix(in srgb, var(--theme-menu-background-colour) 55%, transparent) !important;
+        backdrop-filter: blur(var(--theme-blur)) saturate(1.2) !important;
+        -webkit-backdrop-filter: blur(var(--theme-blur)) saturate(1.2) !important;
+        box-shadow: inset 0 1px var(--theme-menu-shadow-colour), 0 8px 24px -8px rgba(0, 0, 0, .6) !important;
+    }
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#kefin-home-category-rail .kefin-home-category-btn {
+        color: var(--theme-text-colour);
+        border-radius: var(--theme-roundness);
+    }
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#kefin-home-category-rail :is(.kefin-home-category-btn.is-active, .kefin-home-category-item.is-active .kefin-home-category-btn, .kefin-home-category-item.is-active .kefin-home-category-btn-label) {
+        color: var(--theme-text-colour);
+        background: rgba(255, 255, 255, .16);
+    }
+    :where(html:not([data-kt-skinned]), html:not([data-kt-skinned]) *)#kefin-home-category-rail .kefin-home-category-item.is-active .kefin-home-category-btn-label {
+        background: none;
+    }
 }
 
 /* @always-on */
