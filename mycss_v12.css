@@ -945,6 +945,10 @@ html:not([data-ct-admin]) #jePanelTitle::after {
         background: url("/logoswap/image?v=1776961687346") center / auto 118% no-repeat;
         pointer-events: none;
     }
+    /* The sign-in page still shows Jellyfin's own logo in the bar: hide it, so there is only the one above */
+    html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root:where(:not(.MuiToolbar-root ~ .MuiToolbar-root)) > .MuiStack-root:first-child > a.MuiButton-root[href="#/"] {
+        display: none;
+    }
     /* Library pages have a second row (title, shuffle, filter, sort) with no logo: a little room on its left edge */
     html:is(.layout-desktop, .layout-mobile):not([data-kt-skinned]) .MuiAppBar-root.MuiAppBar-positionFixed > .MuiToolbar-root ~ .MuiToolbar-root {
         padding-left: .75rem !important;
